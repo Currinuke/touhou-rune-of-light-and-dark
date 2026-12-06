@@ -208,7 +208,7 @@ return {
 						end
 					end
 					if Input.down("up") then
-						if soulright.y-soulright.height/2>=20 then--防止大玉看不见。等等话说这个真的有用吗。，，
+						if soulright.y-soulright.height/2>=0 then
 							soulleft.y=soulleft.y-soulspeed*DTMULT
 							soulright.y=soulright.y-soulspeed*DTMULT
 						end
@@ -303,18 +303,28 @@ return {
 			end
 			Assets.playSound("dm_tan2",0.3)
 			cutscene:wait(2)
-			local br1=Game.world:addChild(Sprite("bullets/flandre/biground",soulleft.x,soulleft.y-500))
+
+			-- 如果灵魂太靠近屏幕上方，大玉就不容易被看见（不方便解释双魂机制）
+			-- 所以这里写个判定，来决定大玉是从屏幕上方出现还是从下方出现
+			-- （Currinuke 留）
+			local _dir = 1
+			if soulleft.y < SCREEN_HEIGHT * 0.3 then
+				-- 代表大玉从下方出现
+				_dir = -1
+			end
+
+			local br1=Game.world:addChild(Sprite("bullets/flandre/biground", soulleft.x, soulleft.y - 500 * _dir))
 			br1:setScale(2,2)
 			br1:setOrigin(0.5,0.5)
 			br1:setLayer(WORLD_LAYERS["top"])
 			br1:setColor(1,0,0)
-			Game.stage.timer:tween(0.3,br1,{y=soulleft.y-80})
-			local br2=Game.world:addChild(Sprite("bullets/flandre/biground",soulright.x,soulleft.y-500))
+			Game.stage.timer:tween(0.3, br1, {y = soulleft.y - 80 * _dir})
+			local br2=Game.world:addChild(Sprite("bullets/flandre/biground", soulright.x, soulleft.y - 500 * _dir))
 			br2:setScale(2,2)
 			br2:setOrigin(0.5,0.5)
 			br2:setLayer(WORLD_LAYERS["top"])
 			br2:setColor(0,1,1)
-			Game.stage.timer:tween(0.3,br2,{y=soulright.y-80})
+			Game.stage.timer:tween(0.3, br2, {y = soulright.y - 80 * _dir})
 			canmove=false
 			cutscene:wait(0.3)
 			Assets.playSound("noise")
@@ -322,10 +332,10 @@ return {
 			soullefttrans.x,soullefttrans.y=soulleft.x,soulleft.y
 			soulrighttrans.x,soulrighttrans.y=soulright.x,soulright.y
 			cutscene:wait(1)
-			local hinttext=Game.world:addChild(DialogueText('',soulleft.x+30,0,nil,nil,{font='main',font_size=32}))
+			local hinttext = Game.world:addChild(DialogueText("", soulleft.x + 8, 0, nil, nil, {font = "main", font_size = 32}))
 			hinttext:setColor(35/255,35/255,35/255)
 			hinttext:setLayer(WORLD_LAYERS['top'])
-			hinttext:setText('(长按[bind:confirm]键)')
+			hinttext:setText("[instant]{world_rm_flandre_cutscene_tutorial}")
 
 			if soulleft.y>=450 then
 				hinttext.y=soulleft.y-30
@@ -338,8 +348,8 @@ return {
 			hinttext:remove()
 			canmove=true
 			rect.alpha=0.5
-			Game.stage.timer:tween(0.5, br1, {y = 800})
-			Game.stage.timer:tween(0.5, br2, {y = 800})
+			Game.stage.timer:tween(0.5, br1, {y = SCREEN_HEIGHT/2 + 560 * _dir})
+			Game.stage.timer:tween(0.5, br2, {y = SCREEN_HEIGHT/2 + 560 * _dir})
 			cutscene:wait(2)
 
 			Game.stage.timer:cancel(soulUpdate)
