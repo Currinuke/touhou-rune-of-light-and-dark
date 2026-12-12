@@ -4,6 +4,12 @@ function Basic:getAttackers()
 	return {Game.battle.enemies[1]}
 end
 
+function Basic:init()
+	super.init(self)
+	self.arena_y=192
+	self.soul_start_y=192
+end
+
 function Basic:onEnd()
 	self:getAttackers()[1].layer=BATTLE_LAYERS['battlers']
 end
@@ -56,7 +62,7 @@ function Basic:onStart()
 			self.timer:tween(0.1,bullet,{x=200})
 			self.timer:after(0.3,function()
 				self:getAttackers()[1]:setAnimation('battle/back')
-				self.timer:tween(0.1,self:getAttackers()[1],{x=550})
+				self.timer:tween(0.1,self:getAttackers()[1],{x=540})
 				bullet:remove()
 			end)
 		end)
@@ -75,7 +81,7 @@ function Basic:onStart()
 				self.timer:tween(0.1,bullet,{x=200})
 				self.timer:after(0.3,function()
 					self:getAttackers()[1]:setAnimation('battle/back')
-					self.timer:tween(0.1,self:getAttackers()[1],{x=550})
+					self.timer:tween(0.1,self:getAttackers()[1],{x=540})
 					bullet:remove()
 				end)
 			end)

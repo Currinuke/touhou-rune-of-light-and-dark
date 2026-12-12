@@ -50,7 +50,10 @@ function actor:init()
         ["battle/victory"]      = {"battle/victory", 1/10, false},
         ["battle/transition_out"] = {"battle/transition_out", 1/15, false},
 
-        ["battle/rule_burster"]  = {"battle/ruleburster", 1/15, false, next = "battle/idle"},
+        ["battle/rule_burster"] = {"battle/ruleburster", 1/15, false, next = "battle/idle"},
+
+        ["shock_d"]           = {"shock_d", 0, false},
+        ["shock_r"]           = {"shock_r", 0, false},
         
         ["jump_fall"]           = {"fall", 1/5, true},
         ["jump_ball"]           = {"ball", 1/15, true},
@@ -81,11 +84,11 @@ function actor:init()
         ["battle/act"] = {5, 9},
         ["battle/actend"] = {5, 9},
         ["battle/actready"] = {5, 9},
-        ["battle/spell"] = {-8, -18},
+        ["battle/spell"] = {-14, -34},
         ["battle/spellready"] = {-5, -18},
-        ["battle/spellend"] = {3, -9},
-        ["battle/item"] = {-22, -2},
-        ["battle/itemready"] = {-22, -2},
+        ["battle/spellend"] = {-16, -34},
+        ["battle/item"] = {-7, -1},
+        ["battle/itemready"] = {0, -1},
         ["battle/defend"] = {-2, -1},
         ["battle/defendready"] = {-2, -18},
         ["battle/swooned"] = {0, 0},
@@ -103,7 +106,8 @@ function actor:init()
         ["ball"] = {-4, 8},
         ["landed"] = {-5, -2},
 
-        ["shock_right"] = {-5, -1},
+        ["shock_d"] = {-7, 0},
+        ["shock_r"] = {-5, 0},
 
         ["away"] = {-1, -2},
         ["away_turn"] = {-1, -2},

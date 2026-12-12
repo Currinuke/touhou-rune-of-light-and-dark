@@ -22,6 +22,8 @@ function actor:init()
 	self.portrait_offset = {-22, -14}
 
 	self.animations = {
+		["walk/lefthand"] = {"walk/lefthand", 0, false},
+
 		["battle/idle"] = {"battle/idle", 1/9, true},
 		["battle/idle_handup"] = {"battle/idle_handup", 1/9, true},
 
@@ -42,6 +44,7 @@ function actor:init()
 		["walk/down"] = {0, 0},
 		["walk/left"] = {1, 0},
 		["walk/right"] = {-4, 0},
+		["walk/lefthand"] = {-7, 0},
 
 		["freezed"] = {-9, 0},
         ["wet"] = {-32, -11},

@@ -10,7 +10,7 @@ return {
   tilewidth = 40,
   tileheight = 40,
   nextlayerid = 9,
-  nextobjectid = 41,
+  nextobjectid = 63,
   properties = {
     ["music"] = "wind_highplace",
     ["name"] = "Scarlet Manor - The Top"
@@ -268,7 +268,7 @@ return {
           opacity = 1,
           visible = true,
           properties = {
-            ["cutscene"] = "rm_manor_topbattle.encounter",
+            ["cutscene"] = "remilia.encounter",
             ["once"] = false
           }
         },
@@ -286,6 +286,279 @@ return {
           visible = true,
           properties = {
             ["actor"] = "koakuma"
+          }
+        },
+        {
+          id = 43,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 1160,
+          y = 80,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "rin",
+            ["cutscene"] = "remilia.rin",
+            ["flagcheck"] = "encounter#remilia:done"
+          }
+        },
+        {
+          id = 44,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 1040,
+          y = 80,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "kagerou",
+            ["flagcheck"] = "encounter#remilia:done",
+            ["text1"] = "{world_rm_manor_top_friendship_kagerou_1}",
+            ["text2"] = "{world_rm_manor_top_friendship_kagerou_2}"
+          }
+        },
+        {
+          id = 45,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 880,
+          y = 80,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "sekibanki",
+            ["flagcheck"] = "encounter#remilia:done",
+            ["text"] = "{world_rm_manor_top_friendship_sekibanki_body}"
+          }
+        },
+        {
+          id = 47,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 920,
+          y = 240,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "cirno",
+            ["cutscene"] = "remilia.cirno",
+            ["flagcheck"] = "encounter#remilia:done"
+          }
+        },
+        {
+          id = 48,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 960,
+          y = 240,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "cirno",
+            ["flagcheck"] = "encounter#remilia:done",
+            ["text"] = "{world_rm_manor_top_friendship_car}"
+          }
+        },
+        {
+          id = 49,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 840,
+          y = 240,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "daiyousei",
+            ["animation"] = "resting",
+            ["flagcheck"] = "encounter#remilia:done",
+            ["text"] = "* (看上去正在从重压中恢复...)"
+          }
+        },
+        {
+          id = 50,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 640,
+          y = 160,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "sakuya",
+            ["cutscene"] = "remilia.sakuya",
+            ["flagcheck"] = "encounter#remilia:done"
+          }
+        },
+        {
+          id = 51,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 520,
+          y = 160,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "yousei_red",
+            ["flagcheck"] = "encounter#remilia:done",
+            ["text"] = "{world_rm_manor_top_friendship_redyousei}"
+          }
+        },
+        {
+          id = 52,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 440,
+          y = 160,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "yousei_blue",
+            ["flagcheck"] = "encounter#remilia:done",
+            ["text"] = "{world_rm_manor_top_friendship_blueyousei}"
+          }
+        },
+        {
+          id = 53,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 360,
+          y = 160,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "goblin",
+            ["flagcheck"] = "encounter#remilia:done",
+            ["text"] = "{world_rm_manor_top_friendship_goblin}"
+          }
+        },
+        {
+          id = 62,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 240,
+          y = 160,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "patchouli",
+            ["flagcheck"] = "encounter#remilia:done",
+            ["text1"] = "{world_rm_manor_top_friendship_muq_1}",
+            ["text2"] = "{world_rm_manor_top_friendship_muq_2}",
+            ["text3"] = "{world_rm_manor_top_friendship_muq_3}",
+            ["text4"] = "{world_rm_manor_top_friendship_muq_4}"
+          }
+        },
+        {
+          id = 59,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 200,
+          y = 160,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "koakuma",
+            ["cutscene"] = "remilia.koakuma",
+            ["flagcheck"] = "encounter#remilia:done"
+          }
+        },
+        {
+          id = 60,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 120,
+          y = 200,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "rumia",
+            ["flagcheck"] = "encounter#remilia:done",
+            ["text"] = "{world_rm_manor_top_friendship_rumia}"
+          }
+        },
+        {
+          id = 57,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = -120,
+          y = 120,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "giant_kedama",
+            ["flagcheck"] = "encounter#remilia:done"
+          }
+        },
+        {
+          id = 46,
+          name = "npc",
+          type = "",
+          shape = "rectangle",
+          x = 960,
+          y = 80,
+          width = 40,
+          height = 40,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["actor"] = "sekibanki",
+            ["flagcheck"] = "encounter#remilia:done"
           }
         }
       }
@@ -319,6 +592,20 @@ return {
           properties = {}
         },
         {
+          id = 41,
+          name = "camera2",
+          type = "",
+          shape = "point",
+          x = 320,
+          y = 240,
+          width = 0,
+          height = 0,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {}
+        },
+        {
           id = 8,
           name = "entry",
           type = "",
@@ -338,6 +625,20 @@ return {
           type = "",
           shape = "point",
           x = 100,
+          y = 240,
+          width = 0,
+          height = 0,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {}
+        },
+        {
+          id = 42,
+          name = "camera3",
+          type = "",
+          shape = "point",
+          x = 480,
           y = 240,
           width = 0,
           height = 0,
@@ -375,11 +676,12 @@ return {
           opacity = 1,
           visible = true,
           properties = {
-            ["flag"] = "",
+            ["flag"] = "friendship",
             ["inverted"] = true,
             ["target1"] = { id = 55 },
             ["target2"] = { id = 56 },
             ["target3"] = { id = 6 },
+            ["target4"] = { id = 14 },
             ["value"] = false
           }
         }

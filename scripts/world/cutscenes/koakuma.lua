@@ -45,19 +45,20 @@ return {
 			local rx = rumia.x
 			cutscene:walkTo(rumia, rx - 75, rumia.y, 1)
 			cutscene:wait(1.5)
-			Assets.playSound('boarditemget')
+			Assets.playSound('boarditemget',0.8)
 			cutscene:setAnimation(rumia, "obtain_axe")
-			local rumiaaxe=Game.world:addChild(rumiaaxe(rumia.x-20,rumia.y-110))
+			local rumiaaxe=Game.world:addChild(Sprite('enemies/rumia/axe',rumia.x,rumia.y-95))
+			rumiaaxe:setLayer(0.5)
+			rumiaaxe:setScale(2,2)
+			rumiaaxe:setOrigin(0.5,0.5)
 			Game.stage.timer:tween(0.2,rumiaaxe,{y=rumiaaxe.y-20},nil,function()
-				rumiaaxe.layer=0.7
+				rumiaaxe.layer=0.6
 				Game.stage.timer:tween(0.2,rumiaaxe,{y=rumiaaxe.y+20})
 			end)
-			rumia.x=rumia.x+12
-			rumia.y=rumia.y+7
 			cutscene:wait(1)
-			Game.stage.timer:after(0.2,function()rumia.x=rumia.x-45-12-35 rumia.y=rumia.y-35-7-23 rumia.layer=0.6 rumiaaxe:remove() end)
+			Game.stage.timer:after(0.2,function()rumiaaxe:remove() end)
 			local slashsound=Game.stage.timer:every(0.2,function()
-				Assets.playSound('laz_c',0.4)
+				Assets.playSound('laz_c',0.3)
 				cutscene:setAnimation(rumia,"battle/attack")
 			end)
 			cutscene:wait(0.5)
