@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="32" height="12" tilewidth="40" tileheight="40" infinite="0" nextlayerid="9" nextobjectid="41">
+<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="32" height="12" tilewidth="40" tileheight="40" infinite="0" nextlayerid="9" nextobjectid="63">
  <editorsettings>
   <export target="rm_manor_topbattle.lua" format="lua"/>
  </editorsettings>
@@ -50,7 +50,7 @@
   </object>
   <object id="55" name="script" x="280" y="160" width="40" height="160">
    <properties>
-    <property name="cutscene" value="rm_manor_topbattle.encounter"/>
+    <property name="cutscene" value="remilia.encounter"/>
     <property name="once" type="bool" value="false"/>
    </properties>
   </object>
@@ -59,9 +59,120 @@
     <property name="actor" value="koakuma"/>
    </properties>
   </object>
+  <object id="43" name="npc" x="1160" y="80" width="40" height="40">
+   <properties>
+    <property name="actor" value="rin"/>
+    <property name="cutscene" value="remilia.rin"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+   </properties>
+  </object>
+  <object id="44" name="npc" x="1040" y="80" width="40" height="40">
+   <properties>
+    <property name="actor" value="kagerou"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+    <property name="text1" value="{world_rm_manor_top_friendship_kagerou_1}"/>
+    <property name="text2" value="{world_rm_manor_top_friendship_kagerou_2}"/>
+   </properties>
+  </object>
+  <object id="45" name="npc" x="880" y="80" width="40" height="40">
+   <properties>
+    <property name="actor" value="sekibanki"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+    <property name="text" value="{world_rm_manor_top_friendship_sekibanki_body}"/>
+   </properties>
+  </object>
+  <object id="47" name="npc" x="920" y="240" width="40" height="40">
+   <properties>
+    <property name="actor" value="cirno"/>
+    <property name="cutscene" value="remilia.cirno"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+   </properties>
+  </object>
+  <object id="48" name="npc" x="960" y="240" width="40" height="40">
+   <properties>
+    <property name="actor" value="cirno"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+    <property name="text" value="{world_rm_manor_top_friendship_car}"/>
+   </properties>
+  </object>
+  <object id="49" name="npc" x="840" y="240" width="40" height="40">
+   <properties>
+    <property name="actor" value="daiyousei"/>
+    <property name="animation" value="resting"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+    <property name="text" value="* (看上去正在从重压中恢复...)"/>
+   </properties>
+  </object>
+  <object id="50" name="npc" x="640" y="160" width="40" height="40">
+   <properties>
+    <property name="actor" value="sakuya"/>
+    <property name="cutscene" value="remilia.sakuya"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+   </properties>
+  </object>
+  <object id="51" name="npc" x="520" y="160" width="40" height="40">
+   <properties>
+    <property name="actor" value="yousei_red"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+    <property name="text" value="{world_rm_manor_top_friendship_redyousei}"/>
+   </properties>
+  </object>
+  <object id="52" name="npc" x="440" y="160" width="40" height="40">
+   <properties>
+    <property name="actor" value="yousei_blue"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+    <property name="text" value="{world_rm_manor_top_friendship_blueyousei}"/>
+   </properties>
+  </object>
+  <object id="53" name="npc" x="360" y="160" width="40" height="40">
+   <properties>
+    <property name="actor" value="goblin"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+    <property name="text" value="{world_rm_manor_top_friendship_goblin}"/>
+   </properties>
+  </object>
+  <object id="62" name="npc" x="240" y="160" width="40" height="40">
+   <properties>
+    <property name="actor" value="patchouli"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+    <property name="text1" value="{world_rm_manor_top_friendship_muq_1}"/>
+    <property name="text2" value="{world_rm_manor_top_friendship_muq_2}"/>
+    <property name="text3" value="{world_rm_manor_top_friendship_muq_3}"/>
+    <property name="text4" value="{world_rm_manor_top_friendship_muq_4}"/>
+   </properties>
+  </object>
+  <object id="59" name="npc" x="200" y="160" width="40" height="40">
+   <properties>
+    <property name="actor" value="koakuma"/>
+    <property name="cutscene" value="remilia.koakuma"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+   </properties>
+  </object>
+  <object id="60" name="npc" x="120" y="200" width="40" height="40">
+   <properties>
+    <property name="actor" value="rumia"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+    <property name="text" value="{world_rm_manor_top_friendship_rumia}"/>
+   </properties>
+  </object>
+  <object id="57" name="npc" x="-120" y="120" width="40" height="40">
+   <properties>
+    <property name="actor" value="giant_kedama"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+   </properties>
+  </object>
+  <object id="46" name="npc" x="960" y="80" width="40" height="40">
+   <properties>
+    <property name="actor" value="sekibanki"/>
+    <property name="flagcheck" value="encounter#remilia:done"/>
+   </properties>
+  </object>
  </objectgroup>
  <objectgroup color="#7f00ff" id="4" name="markers">
   <object id="5" name="camera" x="960" y="240">
+   <point/>
+  </object>
+  <object id="41" name="camera2" x="320" y="240">
    <point/>
   </object>
   <object id="8" name="entry" x="40" y="240">
@@ -70,15 +181,19 @@
   <object id="28" name="spawn" x="100" y="240">
    <point/>
   </object>
+  <object id="42" name="camera3" x="480" y="240">
+   <point/>
+  </object>
  </objectgroup>
  <objectgroup color="#ffc800" id="8" name="controllers">
   <object id="40" name="toggle" x="40" y="40">
    <properties>
-    <property name="flag" value=""/>
+    <property name="flag" value="friendship"/>
     <property name="inverted" type="bool" value="true"/>
     <property name="target1" type="object" value="55"/>
     <property name="target2" type="object" value="56"/>
     <property name="target3" type="object" value="6"/>
+    <property name="target4" type="object" value="14"/>
     <property name="value" type="bool" value="false"/>
    </properties>
    <point/>

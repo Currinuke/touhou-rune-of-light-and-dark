@@ -44,7 +44,9 @@ function actor:init()
 		["battle/transition"] = {"walk/right_1", 1/15, false},
 		["battle/intro"] = {"battle/intro", 1/15, false},
 		["battle/victory"] = {"battle/victory", 1/10, false},
-		["battle/transition_out"] = {"battle/transition_out", 1/15, false}
+		["battle/transition_out"] = {"battle/transition_out", 1/15, false},
+
+		["fell"] = {"fell", 0, false}
 	}
 	
 	self.mirror_sprites = {
