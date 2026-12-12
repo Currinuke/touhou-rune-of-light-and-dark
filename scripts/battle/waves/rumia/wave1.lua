@@ -53,7 +53,6 @@ function Basic:onStart()
 		bulletcount=0
 		self.timer:every(0.15,function()
 			self:getAttackers()[1]:setAnimation('battle/attack')
-			self:getAttackers()[1].x,self:getAttackers()[1].y=550-90,200-70
 			local x,y=self:getAttackers()[1]:getRelativePos(self:getAttackers()[1].width/2,self:getAttackers()[1].height/2)
 			bulletcount=bulletcount+1
 			local bullet=self:spawnBullet("rumia/axebullet",x,y,0,0)

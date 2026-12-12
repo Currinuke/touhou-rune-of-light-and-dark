@@ -4,6 +4,12 @@ function Wave4:getAttackers()
 	return {Game.battle.enemies[1]}
 end
 
+function Wave4:init()
+	super.init(self)
+	self.arena_y=192
+	self.soul_start_y=192
+end
+
 local spawnedpiece = false
 
 function Wave4:onStart()

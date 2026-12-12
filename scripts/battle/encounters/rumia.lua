@@ -3,7 +3,7 @@ local Rumia, super = Class(Encounter)
 function Rumia:init()
 	super.init(self)
 	self.text = Game:loc("encounter_rumia_start")
-	self.music = "checkers"
+	self.music = "rumia"
 	self.hide_world = true
 	self.rumia = self:addEnemy("rumia")
 end
