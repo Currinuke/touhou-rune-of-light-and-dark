@@ -13,7 +13,7 @@ function spell:init()
 
     self.target = "enemy"
 
-    self.tags = {"rude", "rule", "damage"}
+    self.tags = {"rule", "damage"}
 end
 
 function spell:getCastMessage(user, target)

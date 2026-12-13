@@ -21,6 +21,7 @@ function Remilia:init()
 
 	self.tired_percentage = 0
 	self.low_health_percentage = 0 -- 0.15
+	self.graze_tension = self.graze_tension / 2
 
 	self:registerIndexAct(self.act_kogasa_talk, 2)
 	self:registerIndexAct(self.act_seija_talk, 3, nil, {"seija"})

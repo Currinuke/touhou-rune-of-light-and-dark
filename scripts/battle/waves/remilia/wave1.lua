@@ -1,21 +1,24 @@
-local Basic, super = Class(Wave)
+local Wave1, super = Class(Wave)
 
-function Basic:getAttackers()
+function Wave1:getAttackers()
 	return {Game.battle.enemies[1]}
 end
 
-function Basic:onStart()
+function Wave1:onStart()
 	self.timer:every(0.3, function()
-		for i = 1, MathUtils.random(1,3) do
-			local bullet = self:spawnBullet("remilia/bat", 640 + 20, MathUtils.random(Game.battle.arena.bottom, Game.battle.arena.top), math.rad(180), 10)
-			bullet.remove_offscreen = false
+		if not self.finished then
+			for i = 1, MathUtils.random(1,3) do
+				local bullet = self:spawnBullet("remilia/bat", 640 + 20, MathUtils.random(Game.battle.arena.bottom, Game.battle.arena.top), math.rad(180), 10)
+				bullet.remove_offscreen = false
+			end
 		end
 	end)
+
 	self.time = 12
 	self.current_time = 0
 end
 
-function Basic:update()
+function Wave1:update()
 	super.update(self)
 	self.current_time = self.current_time + DTMULT / 30
 	for _, bullet in ipairs(self.bullets) do
@@ -33,9 +36,13 @@ function Basic:update()
 				end
 			end
 		else
-			bullet.rotation = bullet.rotation - math.rad(5)
+			bullet.rotation = bullet.rotation - math.rad(5) * DTMULT
 		end
 	end
 end
 
-return Basic
+function Wave1:canEnd()
+	return (Game.battle.wave_timer >= self.time + 2)
+end
+
+return Wave1

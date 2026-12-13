@@ -10,5 +10,18 @@
 	"patchouli_knowledge": {
 		"en": "Patchouli Knowledge",
 		"zh_hans": "帕秋莉·诺蕾姬"
-	}
+	},
+
+    "sakuya": {
+        "en": "Sakuya",
+        "zh_hans": "咲夜"
+    },
+    "izayoi": {
+        "en": "Izayoi",
+        "zh_hans": "十六夜"
+    },
+    "izayoi_sakuya": {
+        "en": "Izayoi Sakuya",
+        "zh_hans": "十六夜咲夜"
+    }
 }

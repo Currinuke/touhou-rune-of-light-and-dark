@@ -534,9 +534,9 @@ return {
 			cutscene:text("{world_rm_manor_topbattle_cutscene_78}", "smile", "seija")
 			cutscene:text("{world_rm_manor_topbattle_cutscene_79}", "smile", "kogasa")
 			cutscene:text("{world_rm_manor_topbattle_cutscene_80}", "sad_b", "seija")
-			cutscene:look(seija,'right')
-			cutscene:text("{world_rm_manor_topbattle_cutscene_81}", "neutral", "seija",{functions={fct=function()
-				cutscene:look(seija,'up')
+			cutscene:look(seija, "right")
+			cutscene:text("{world_rm_manor_topbattle_cutscene_81}", "neutral", "seija", {functions = {look = function()
+				cutscene:look(seija, "up")
 			end}})
 			cutscene:text("{world_rm_manor_topbattle_cutscene_82}", "scare", "kogasa")
 			cutscene:text("{world_rm_manor_topbattle_cutscene_83}", "cry", "rin")
@@ -552,7 +552,7 @@ return {
 
 		end
 
-		Game:setFlag('friendship',true)
+		Game:setFlag('friendship', true)
 		cutscene:alignFollowers()
 		cutscene:attachFollowers()
 		cutscene:attachCamera()

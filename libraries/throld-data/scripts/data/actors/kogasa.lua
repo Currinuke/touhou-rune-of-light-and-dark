@@ -150,7 +150,7 @@ function actor:init()
     end
 
     if Game.chapter == 1 then
-        self.animations["battle/transition"] = {"walk/right", 0, true}
+        self.animations["battle/transition"] = {"walk/right", 0, false}
     end
 
     -- The x and y offsets of the ReviveSong spotlight

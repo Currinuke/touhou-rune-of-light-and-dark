@@ -1,0 +1,261 @@
+-- 只做一段循环就够用了，先实现基本的自定义循环功能，之后看需要再做补充
+MUSIC_LOOPINGS = MUSIC_LOOPINGS or {}
+MUSIC_LOOPINGS["battle"] = MUSIC_LOOPINGS["battle"] or {begin = 3, loop = 5}
+
+--[[
+for key, value in pairs(Music) do
+	Kristal.Console:push(tostring(key) .. ": " .. tostring(value))
+end--]]
+
+local Music, super = HookSystem.hookScript(Music)
+--[[
+for key, value in pairs(Music) do
+	Kristal.Console:push(tostring(key) .. ": " .. tostring(value))
+end
+
+for key, value in pairs(Music.__hookscript_super) do
+	Kristal.Console:push(tostring(key) .. ": " .. tostring(value))
+end
+for key, value in pairs(Music.__hookscript_class) do
+	Kristal.Console:push(tostring(key) .. ": " .. tostring(value))
+end]]
+
+local _handlers = {}
+
+function Music:init()
+	super.init(self)
+	self.custom_looping = false
+	self.looping_begin = nil
+	self.looping_end = nil
+	self.looping_callback = nil
+end
+
+function Music:getLoopingBegin()
+    return (self.current and MUSIC_LOOPINGS[self.current].begin or 0)
+end
+
+function Music:getLoopingEnd()
+    return (self.current and MUSIC_LOOPINGS[self.current].loop or 0)
+end
+
+--[[
+---@param to? number
+---@param speed? number
+---@param callback? fun(music:Music)
+function Music:fade(to, speed, callback)
+	self.target_volume = to or 0
+	self.fade_speed = speed or (10/30)
+	self.looping_callback = callback
+	-- MUSIC_LOOPINGS[self.current] = {} 
+end--]]
+
+---@param path? string
+---@param volume? number
+---@param pitch? number
+---@param name? string
+function Music:playFile(path, volume, pitch, name)
+	if self.removed then
+		return
+	end
+
+	self.fade_speed = 0
+
+	if path then
+		name = name or path
+		if volume then
+			self.volume = volume
+		end
+		if self.current ~= name or not self.source or not self.source:isPlaying() then
+			if self.source then
+				self.source:stop()
+			end
+			self.current = name
+			self.pitch = pitch or 1
+			self.source = love.audio.newSource(path, "stream")
+			self.source:setVolume(self:getVolume())
+			self.source:setPitch(self:getPitch())
+			self.source:setLooping(self.looping)
+			self.source:play()
+			self.started = true
+		else
+			if volume then
+				self.source:setVolume(self:getVolume())
+			end
+			if pitch then
+				self.pitch = pitch
+				self.source:setPitch(self:getPitch())
+			end
+		end
+	elseif self.source then
+		if volume then
+			self.volume = volume
+			self.source:setVolume(self:getVolume())
+		end
+		if pitch then
+			self.pitch = pitch
+			self.source:setPitch(self:getPitch())
+		end
+		self.source:play()
+		self.started = true
+	end
+end
+
+---@param time number
+function Music:seek(time)
+	self.source:seek(time)
+end
+
+---@return number
+function Music:tell()
+	return self.source:tell()
+end
+
+Music.update = function()
+	for _, handler in ipairs(_handlers) do
+		if handler.fade_speed ~= 0 and handler.volume ~= handler.target_volume then
+			handler.volume = MathUtils.approach(handler.volume, handler.target_volume, DT / handler.fade_speed)
+
+			if handler.volume == handler.target_volume then
+				handler.fade_speed = 0
+
+				if handler.fade_callback then
+					handler:fade_callback()
+				end
+			end
+		end
+
+		if handler.source then
+			local volume = handler:getVolume()
+			if handler.source:getVolume() ~= volume then
+				handler.source:setVolume(volume)
+			end
+			local pitch = handler:getPitch()
+			if handler.source:getPitch() ~= pitch then
+				handler.source:setPitch(pitch)
+			end
+		end
+
+		-- 必须在开启循环时才可使用
+		Kristal.Console:push(handler.current)
+		if handler.looping then
+			Kristal.Console:push(handler.current)
+			if MUSIC_LOOPINGS[handler.current] then
+				local loop_table = MUSIC_LOOPINGS[handler.current]
+				local time = handler:tell()
+				if time >= loop_table.loop then
+					handler:seek(loop_table.begin)
+					if handler.looping_callback then
+						handler:looping_callback(handler)
+					end
+				end
+			end
+		end
+	end
+end
+
+--[[
+-- Static Functions
+Kristal.Console:push(Music.update)
+
+local function getAll()
+	return _handlers
+end
+
+local function getPlaying()
+	local result = {}
+	for _,handler in ipairs(_handlers) do
+		if handler.source and handler.source:isPlaying() then
+			table.insert(result, handler)
+		end
+	end
+	return result
+end
+
+local function stop()
+	for _,handler in ipairs(_handlers) do
+		if handler.source and handler.source:isPlaying() then
+			handler.source:stop()
+		end
+	end
+end
+
+local function clear()
+	for _, handler in ipairs(_handlers) do
+		if handler.source then
+			handler.source:stop()
+		end
+	end
+	_handlers = {}
+end
+
+local function update()
+	for _, handler in ipairs(_handlers) do
+		if handler.fade_speed ~= 0 and handler.volume ~= handler.target_volume then
+			handler.volume = MathUtils.approach(handler.volume, handler.target_volume, DT / handler.fade_speed)
+
+			if handler.volume == handler.target_volume then
+				handler.fade_speed = 0
+
+				if handler.fade_callback then
+					handler:fade_callback()
+				end
+			end
+		end
+
+		if handler.source then
+			local volume = handler:getVolume()
+			if handler.source:getVolume() ~= volume then
+				handler.source:setVolume(volume)
+			end
+			local pitch = handler:getPitch()
+			if handler.source:getPitch() ~= pitch then
+				handler.source:setPitch(pitch)
+			end
+		end
+
+		-- 必须在开启循环时才可使用
+		if handler.looping then
+			Kristal.Console:push(handler.current)
+			if MUSIC_LOOPINGS[handler.current] then
+				local loop_table = MUSIC_LOOPINGS[handler.current]
+				local time = handler:tell()
+				if time >= loop_table.loop then
+					handler:seek(loop_table.begin)
+					if handler.looping_callback then
+						handler:looping_callback(handler)
+					end
+				end
+			end
+		end
+	end
+end
+
+local function new(music, volume, pitch)
+	local handler = setmetatable({}, {__index = Music})
+
+	table.insert(_handlers, handler)
+	handler:init()
+
+	if music then
+		handler.current = music
+		handler.volume = volume or 1
+		handler.pitch = pitch or 1
+		handler:play(music, volume, pitch)
+	end
+
+	return handler
+end
+
+local module = {
+	new = new,
+	update = update,
+	clear = clear,
+	stop = stop,
+	getAll = getAll,
+	getPlaying = getPlaying,
+	lib = Music,
+}
+
+setmetatable(module, Music) -- {__call = function(t, ...) return new(...) end})
+--]]
+return Music

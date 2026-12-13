@@ -33,6 +33,7 @@ function actor:init()
 		["battle/act_ready"] = {"battle/actready", 0.2, true},
 		["battle/spell_ready"] = {"battle/spellready", 0.2, true},
 		["battle/item_ready"] = {"battle/itemready", 0.2, true},
+        ["battle/defend_ready"] = {"battle/defend", 1/15, false},
 
 		["battle/act_end"] = {"battle/actend", 1/15, false, next = "battle/idle"},
 		-- ["battle/spell_end"] = {"battle/spellend", 1/15, false, next = "battle/idle"},

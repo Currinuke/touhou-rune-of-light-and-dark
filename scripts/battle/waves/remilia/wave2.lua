@@ -1,29 +1,29 @@
-local Basic, super = Class(Wave)
+local Wave2, super = Class(Wave)
 
-function Basic:getAttackers()
+function Wave2:getAttackers()
 	return {Game.battle.enemies[1]}
 end
-local batfollow={}
-local spinbullet={}
-function Basic:onStart()
-	local batleft=self:spawnBullet("remilia/bat",-20,-20,0,0)
-	batleft.destroy_on_hit=false
-	batleft.rotation=math.rad(-90)
+
+local batfollow = {}
+local spinbullet = {}
+
+function Wave2:onStart()
+	local batleft = self:spawnBullet("remilia/bat", -20, -20, 0, 0)
+	batleft.destroy_on_hit = false
+	batleft.rotation = math.rad(-90)
 	batleft:setScale(1.5)
-	batleft:setSprite('bullets/remilia/bat',1/10,true)
-	self.timer:tween(0.5,batleft,{x=Game.battle.arena.left,y=Game.battle.arena.top},nil,function()batleft:shake(-3,3)end)
-	table.insert(batfollow,batleft)
+	batleft:setSprite('bullets/remilia/bat', 1/10, true)
+	self.timer:tween(0.5, batleft, {x = Game.battle.arena.left, y = Game.battle.arena.top}, nil, function() batleft:shake(-3,3) end)
+	table.insert(batfollow, batleft)
 
-	local batright=self:spawnBullet("remilia/bat",640+20,-20,0,0)
-	batright.destroy_on_hit=false
-	batright.rotation=math.rad(-90)
+	local batright = self:spawnBullet("remilia/bat", 640 + 20, -20, 0, 0)
+	batright.destroy_on_hit = false
+	batright.rotation = math.rad(-90)
 	batright:setScale(1.5)
-	batright:setSprite('bullets/remilia/bat',1/10,true)
-	self.timer:tween(0.5,batright,{x=Game.battle.arena.right,y=Game.battle.arena.top},nil,function()batright:shake(3,3)Assets.playSound('grab')end)
-	table.insert(batfollow,batright)
+	batright:setSprite('bullets/remilia/bat', 1/10, true)
+	self.timer:tween(0.5, batright, {x = Game.battle.arena.right, y = Game.battle.arena.top}, nil, function() batright:shake(3,3) Assets.playSound('grab') end)
+	table.insert(batfollow, batright)
 
-	
-	
 	self.timer:after(0.5,function()
 		local bullet=self:spawnBullet("remilia/bat",250,50,0,0)
 		bullet.alpha=0
@@ -72,11 +72,11 @@ function Basic:onStart()
 			bullet.fromup=true
 		end)
 	end)
-	self.time=12
-	self.current_time=0
+	self.time = 12
+	self.current_time = 0
 end
 
-function Basic:update()
+function Wave2:update()
 	super.update(self)
 	self.current_time=self.current_time+DTMULT/30
 	if self.current_time>=1 then
@@ -85,7 +85,7 @@ function Basic:update()
 		batfollow[2].x=Game.battle.arena.x+Game.battle.arena.width/2
 	end
 	for _,bullet in ipairs(spinbullet) do
-		bullet.rotation=bullet.rotation+math.rad(3)
+		bullet.rotation=bullet.rotation+math.rad(3)*DTMULT
 	end
 	for _,bullet in ipairs(self.bullets) do
 		if bullet.needtrans then
@@ -106,4 +106,8 @@ function Basic:update()
 	end
 end
 
-return Basic
+function Wave2:canEnd()
+	return (Game.battle.wave_timer >= self.time + 2)
+end
+
+return Wave2

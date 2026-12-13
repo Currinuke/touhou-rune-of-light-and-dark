@@ -58,7 +58,7 @@ function Basic:update()
 					end
 				end
 			else
-				bullet.rotation=bullet.rotation-math.rad(5)
+				bullet.rotation=bullet.rotation-math.rad(5) * DTMULT
 			end
 		end
 	end

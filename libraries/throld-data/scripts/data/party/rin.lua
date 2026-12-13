@@ -3,9 +3,7 @@ local character, super = Class(PartyMember, "rin")
 function character:init()
     super.init(self)
 
-    local ralsei_style = Game:getConfig("ralseiStyle")
 
-    -- Display name
     self.name = "Rin"
 
     -- Actor (handles sprites)

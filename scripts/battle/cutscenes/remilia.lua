@@ -46,8 +46,8 @@ return {
 		cutscene:text("{battle_remilia_rin_talk_2}", "bangs/neutral", "remilia")
 		cutscene:text("{battle_remilia_rin_talk_3}", "bangs/laugh", "remilia")
 		cutscene:text("{battle_remilia_rin_talk_4}", "bangs/sad", "kogasa")
-		cutscene:text("{battle_remilia_rin_talk_5}", "sad", "rin")
-		cutscene:text("{battle_remilia_rin_talk_6}", "bangs/sad_cry", "kogasa")
+		cutscene:text("{battle_remilia_rin_talk_5}\n[wait:10]{battle_remilia_rin_talk_6}", "sad", "rin")
+		if false then cutscene:text("{battle_remilia_rin_talk_6}", "bangs/sad_cry", "kogasa") end -- 还原什么什么的
 		cutscene:text("{battle_remilia_rin_talk_change}")
 	end,
 	battle_end = function(cutscene, battler, enemy)
@@ -66,7 +66,7 @@ return {
 		cutscene:text("{battle_remilia_rin_talk_3}", "bangs/laugh", "remilia")
 		cutscene:text("{battle_remilia_rin_talk_4}", "bangs/sad", "kogasa")
 		cutscene:text("{battle_remilia_rin_talk_5}", "sad", "rin")
-		cutscene:text("{battle_remilia_rin_talk_6}", "bangs/sad_cry", "kogasa")
+		cutscene:text("", "bangs/sad_cry", "kogasa")
 		cutscene:text("{battle_remilia_rin_talk_change}")
 	end
 }
