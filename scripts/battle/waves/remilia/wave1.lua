@@ -14,13 +14,12 @@ function Wave1:onStart()
 		end
 	end)
 
-	self.time = 12
-	self.current_time = 0
+	self.time = 10
 end
 
 function Wave1:update()
 	super.update(self)
-	self.current_time = self.current_time + DTMULT / 30
+
 	for _, bullet in ipairs(self.bullets) do
 		if bullet.x <= 540 then
 			bullet.physics.speed = 6
@@ -42,7 +41,7 @@ function Wave1:update()
 end
 
 function Wave1:canEnd()
-	return (Game.battle.wave_timer >= self.time + 2)
+	return (Game.battle.wave_timer >= self.time + 2.5)
 end
 
 return Wave1

@@ -63,8 +63,8 @@ return {
 			cutscene:walkTo(rin, 465, 240, 1, "up",true)
 			cutscene:wait(1)
 			-- if not Game:skipCutscene("flandre") then
-			cutscene:text("* [name:flandre]，\n[wait:5]你想和我们玩什么游戏呢？", "smile", "rin")
-			cutscene:text("* 看来你们又搞错了，\n[wait:5]需要你们陪着玩游戏的不是我...")
+			cutscene:text("{world_rm_flandre_cutscene_1}", "smile", "rin")
+			cutscene:text("{world_rm_flandre_cutscene_2}")
 			cutscene:wait(0.3)
 			cutscene:slideTo(flanb, flanb.x, 156,0.2)
 			cutscene:slideTo(flanc, flanc.x, 277,0.2)
@@ -81,44 +81,52 @@ return {
 			cutscene:setSprite(rin, "battle/hurt")
 			cutscene:shakeCharacter(rin, 4, 0, 2)
 			cutscene:wait(0.3)
-			cutscene:text("* 而是她们！")
-			cutscene:text("* 还有三个你？！", "surprise", "rin")
+			cutscene:text("{world_rm_flandre_cutscene_3}")
+			cutscene:text("{world_rm_flandre_cutscene_4}", "surprise", "rin")
 			cutscene:resetSprite(rin)
 			cutscene:look(rin,"right")
-			cutscene:text("* ...", "bangs/neutral_narrow", "seija")
+			cutscene:text("{world_rm_flandre_cutscene_5}", "bangs/neutral_narrow", "seija")
 			cutscene:look(kogasa,"down")
 			cutscene:look(seija,"down")
 			cutscene:look(rin,"left")
-			cutscene:text("* 我们可是大忙人，\n[wait:5]有正经的事去干。", "bangs/neutral", "seija")
+			cutscene:text("{world_rm_flandre_cutscene_6}", "bangs/neutral", "seija")
 			cutscene:look(seija,"right")
-			cutscene:text("* 没空陪这么多个你瞎闹。", "bangs/neutral", "seija")
+			cutscene:text("{world_rm_flandre_cutscene_7}", "bangs/neutral", "seija")
 			cutscene:walkTo(kogasa, 270, 300, 4, "right")
 			cutscene:walkTo(seija, 225, 340, 4, "right")
 			cutscene:walkTo(rin, 315, 340, 4, "right")
 			cutscene:setAnimation(flanb,"battle/tired")
 			local curtime=0.495
 			local flanbfloat=Game.stage.timer:every(DTMULT/30,function()curtime=curtime+DTMULT flanb.y=156+math.sin(math.rad(curtime*5))*8 end)
-			cutscene:text("[noskip]* 拜托，[wait:5]这也太扫兴了吧！\n[wait:10]游戏甚至都还没开始呢！[wait:20]", nil, nil, {auto = true})
+			cutscene:text("{world_rm_flandre_cutscene_8}", nil, nil, {auto = true})
 			Game.stage.timer:cancel(flanbfloat)
 			cutscene:setAnimation(flanb,'battle/idle')
 			cutscene:setAnimation(fland,'battle/upspin')
-			cutscene:text("[noskip]* 游戏还没开始就投降可是要受惩罚的![speed:0.1]  ",nil,nil,{auto=true})
+			cutscene:text("{world_rm_flandre_cutscene_9}",nil,nil,{auto=true})
 			cutscene:setAnimation(fland,'battle/idle')
 			cutscene:setAnimation(flanc,'talk')
-			cutscene:text("* 而作为惩罚...")--
-			--[[cutscene:setAnimation(flanc,'handopen')--何意味。
-			cutscene:text("* 而作为惩罚...")
+			cutscene:text("{world_rm_flandre_cutscene_10}")
+
+			--[[
+			-- 听好了，这段代码可以变成彩蛋！
+			-- 所以，我之后要实装这个部分！！
+			-- 毕竟，这真的是个好机会呀！！！
+			-- Currinuke 留
+			cutscene:setAnimation(flanc,'handopen')
+			cutscene:text("{world_rm_flandre_cutscene_10}")
 			cutscene:setAnimation(flanc,'talk')
 			Assets.playSound('voiceclips/flansing',0.7)
 			Game.stage.timer:after(11.1,function()
 				flanc:explode()
 			end)
-			cutscene:text("*[speed:0.001]     ")]]
+			cutscene:text("*[speed:0.001]     ")
+			--]]
+
 			cutscene:wait(0.5)
 			cutscene:setAnimation(flanc,"handopen")
 			cutscene:setSprite(rin, "battle/hurt")
 			cutscene:shakeCharacter(rin, 4, 0, 2)
-			cutscene:text("* 就让我捏碎那个付丧神的目好了！")
+			cutscene:text("{world_rm_flandre_cutscene_11}")
 			cutscene:setAnimation(flanc,"handclose")
 			flana.sprite:stop()
 			flanb.sprite:stop()
@@ -335,7 +343,7 @@ return {
 			local hinttext = Game.world:addChild(DialogueText("", soulleft.x + 8, 0, nil, nil, {font = "main", font_size = 32}))
 			hinttext:setColor(35/255,35/255,35/255)
 			hinttext:setLayer(WORLD_LAYERS['top'])
-			hinttext:setText("[instant]{world_rm_flandre_cutscene_tutorial}")
+			hinttext:setText("{world_rm_flandre_cutscene_tutorial}")
 
 			if soulleft.y>=450 then
 				hinttext.y=soulleft.y-30
@@ -369,9 +377,9 @@ return {
 			cutscene:wait(0.5)
 			cutscene:resetSprite(rin)
 			cutscene:look(rin,"up")
-			cutscene:text("* [name:kogasa]，[wait:5]你还好吗？！", "sad", "rin")
-			cutscene:text("* 我-[wait:3][face:bangs/sad]我没事，\n[wait:5]就是...[wait:5]感觉有些怪怪的...", "bangs/neutral", "kogasa")
-			cutscene:text("* 虽然不知道你到底做了什么，\n[wait:5]但既然你想打...", "bangs/smile", "seija")
+			cutscene:text("{world_rm_flandre_cutscene_12}", "sad", "rin")
+			cutscene:text("{world_rm_flandre_cutscene_13}", "bangs/neutral", "kogasa")
+			cutscene:text("{world_rm_flandre_cutscene_14}", "bangs/smile", "seija")
 			cutscene:playSound("laz_c", nil, 0.9)
 			cutscene:setAnimation(seija, "battle/attack")
 			cutscene:wait(0.3)
@@ -381,7 +389,7 @@ return {
 			cutscene:wait(1)
 			cutscene:look(kogasa,"right")
 			cutscene:look(rin,"right")
-			cutscene:text("* 那就放马过来吧！", "bangs/smile", "seija")
+			cutscene:text("{world_rm_flandre_cutscene_15}", "bangs/smile", "seija")
 			cutscene:startEncounter("flandre", true, nil, {on_start = function()
 				-- rumia:setFlag("dont_load", true)
 				-- rumia:remove()

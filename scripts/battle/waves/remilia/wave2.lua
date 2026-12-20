@@ -72,7 +72,7 @@ function Wave2:onStart()
 			bullet.fromup=true
 		end)
 	end)
-	self.time = 12
+	self.time = 10
 	self.current_time = 0
 end
 
@@ -107,7 +107,7 @@ function Wave2:update()
 end
 
 function Wave2:canEnd()
-	return (Game.battle.wave_timer >= self.time + 2)
+	return (Game.battle.wave_timer >= self.time + 2.5)
 end
 
 return Wave2
