@@ -25,6 +25,9 @@ local kogasahp
 local seijahp
 local rinhp
 local flansprtable={}
+local bullettable={'heart','diamond','biground'}
+local doubletype={'none','left','right'}
+local sniperwait
 function Basic:onStart()
 	self.timer:after(0.5,function()
 		local flanbspr=Game.battle:addChild(Sprite('enemies/flandre_b/battle/idle',100,70))
@@ -125,6 +128,37 @@ function Basic:onStart()
 			end
 		end)
 		self.timer:after(1.5,function()
+			sniperwait=1.8
+			self.timer:script(function(wait)
+				while self.sctime~=0 do
+					local randomflan=MathUtils.randomInt(1,4)
+					local randombullet=MathUtils.randomInt(1,4)
+					local randomcolor=MathUtils.randomInt(1,4)
+					local randomtarget=MathUtils.randomInt(2,4)
+					local bullet=self:spawnBullet('flandre/'..bullettable[randombullet],flansprtable[randomflan].x,flansprtable[randomflan].y,doubletype[randomcolor])
+					bullet.layer=BATTLE_LAYERS['below_bullets']
+					bullet.scale_x,bullet.scale_y=0.5,0.5
+					bullet.alpha=0
+					if bullettable[randombullet]~='heart' then
+						bullet.rotation=MathUtils.angle(bullet.x,bullet.y,Game.battle.soul.souls[doubletype[randomtarget]].x,Game.battle.soul.souls[doubletype[randomtarget]].y)
+						bullet.physics.match_rotation=true
+					else
+						bullet.physics.direction=MathUtils.angle(bullet.x,bullet.y,Game.battle.soul.souls[doubletype[randomtarget]].x,Game.battle.soul.souls[doubletype[randomtarget]].y)
+					end
+					if bullettable[randombullet]=='biground' or bullettable[randombullet]=='heart' then
+						self.timer:tween(0.5,bullet,{scale_x=2,scale_y=2,alpha=1},nil,function()
+							bullet.physics.speed=4
+							Assets.playSound('dm_tan1',0.1)
+						end)
+					else
+						self.timer:tween(0.5,bullet,{scale_x=1,scale_y=1,alpha=1},nil,function()
+							bullet.physics.speed=4
+							Assets.playSound('dm_tan1',0.1)
+						end)
+					end
+					wait(sniperwait)
+				end
+			end)
 			self.timer:every(1.2,function()
 				if self.sctime<=20 then
 					Assets.playSound('scbreak',0.3)
@@ -156,6 +190,7 @@ function Basic:onStart()
 		end)
 
 		self.timer:after(10,function()
+			sniperwait=1.5
 			self.timer:every(0.9,function()
 				if self.sctime<=10 then
 					Assets.playSound('scbreak',0.3)
@@ -186,8 +221,9 @@ function Basic:onStart()
 			end)
 		end)
 		self.timer:after(20,function()
+			sniperwait=1
 			self.timer:every(0.65,function()
-				if self.sctime<=0 then
+				if self.sctime==0 then
 					Assets.playSound('scbreak',0.3)
 					for _,bullet in ipairs(self.bullets) do
 						bullet:resetPhysics()

@@ -509,7 +509,43 @@ return {
 			koakuma.x=100
 			koakuma.y=180
 			cutscene:walkTo(koakuma,350,180,0.8)
-			cutscene:wait(1.5)
+			local youseitable={}
+			for col=1,7 do
+				for row=1,4 do
+					if row%2==0 then
+						youseitype='blue'
+					else
+						youseitype='red'
+					end
+					table.insert(youseitable,Game.world:addChild(Sprite('enemies/yousei_'..youseitype..'/idle',-col*47-row*10+100,130+row*30)))
+					for _,yousei in ipairs(youseitable) do
+						yousei.layer=0.5+row*0.1
+					end
+				end
+			end
+			for i=1,4 do
+				local midyousei=Game.world:addChild(Sprite('enemies/yousei_middle/idle',-i*90+100,260))
+				midyousei.layer=1
+				table.insert(youseitable,midyousei)
+			end
+			for _,yousei in ipairs(youseitable) do
+				yousei:setScale(2,2)
+				yousei:play(1/5)
+				Game.stage.timer:tween(0.8,yousei,{x=yousei.x+400})
+			end
+			local cirno=Game.world:addChild(Sprite('enemies/cirno/carr',30,120))
+			cirno:setScale(2,2)
+			cirno.layer=0.4
+			Game.stage.timer:tween(0.8,cirno,{x=390},nil,function()
+				Game.stage.timer:tween(0.5,remilia,{x=630},'out-circ')
+			end)
+			Game.stage.timer:after(0.08,function()
+				Game.stage.timer:tween(0.72,kogasa,{x=525})
+				Game.stage.timer:after(0.42,function()
+					Game.stage.timer:tween(0.3,remilia,{x=600})
+				end)
+			end)
+			cutscene:wait(2)
 			cutscene:text("{world_rm_manor_topbattle_cutscene_57}", "bangs/shout", "remilia")
 			cutscene:text("{world_rm_manor_topbattle_cutscene_58}", "neutral", "koakuma")
 			cutscene:text("{world_rm_manor_topbattle_cutscene_59}", "explain", "koakuma")
@@ -521,6 +557,9 @@ return {
 			Assets.playSound("noise")
 			rect:setColor(0, 0, 0, 1)
 			cutscene:wait(0.3)
+			local sakuya=Game.world:addChild(Sprite('enemies/sakuya/idle',550,90))
+			sakuya:setScale(2,2)
+			sakuya.layer=0.4
 			Assets.playSound("noise")
 			rect.alpha=0
 			cutscene:wait(1)
@@ -539,7 +578,40 @@ return {
 			cutscene:text("{world_rm_manor_topbattle_cutscene_74}", "bangs/shout", "remilia")
 			cutscene:text("{world_rm_manor_topbattle_cutscene_75}")
 			cutscene:text("{world_rm_manor_topbattle_cutscene_76}")
-			cutscene:text("{world_rm_manor_topbattle_cutscene_77}", "bangs/shout", "remilia")
+			Game.stage.timer:after(0.5,function()
+				Game.stage.timer:tween(0.5,cirno,{x=480})
+				Game.stage.timer:tween(0.5,kogasa,{y=180},nil,function()
+					for _,yousei in ipairs(youseitable) do
+						Game.stage.timer:tween(0.5,yousei,{x=yousei.x+200},'in-out-sine',function()
+							Game.stage.timer:tween(1,yousei,{x=yousei.x-600},'in-sine',function()
+								Game.stage.timer:after(0.3,function()
+									yousei:remove()
+								end)
+							end)
+						end)
+					end
+				end)
+			end)
+			Game.stage.timer:after(1.5,function()
+				cirno:setSprite('enemies/cirno/carl')
+				Game.stage.timer:tween(1,cirno,{x=cirno.x-600},'in-sine')
+				Game.stage.timer:tween(1,koakuma,{x=koakuma.x-600},'in-sine')
+				Game.stage.timer:tween(1,remilia,{x=remilia.x-600},'in-sine')
+				Game.stage.timer:after(1,function()
+					Assets.playSound("noise")
+					rect.alpha=1
+					Game.stage.timer:after(0.3,function()
+						Assets.playSound("noise")
+						sakuya:remove()
+						cirno:remove()
+						koakuma:remove()
+						remilia:remove()
+						rect:remove()
+					end)
+				end)
+			end)
+			cutscene:text("{world_rm_manor_topbattle_cutscene_77}", "bangs/shout", "remilia",{auto=true})
+			cutscene:wait(1)
 			cutscene:text("{world_rm_manor_topbattle_cutscene_78}", "smile", "seija")
 			cutscene:text("{world_rm_manor_topbattle_cutscene_79}", "smile", "kogasa")
 			cutscene:text("{world_rm_manor_topbattle_cutscene_80}", "sad_b", "seija")

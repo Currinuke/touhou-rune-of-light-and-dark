@@ -277,7 +277,7 @@
  "world_rm_manor_topbattle_cutscene_74": "* 我要杀了你们！\n[wait:10]我要杀了你们所有人！",
  "world_rm_manor_topbattle_cutscene_75": "* 哎呀，[wait:5]我觉得大小姐应该\n回自己的房间冷静一下...",
  "world_rm_manor_topbattle_cutscene_76": "* 各位，[wait:5]能否帮我一个小忙？",
- "world_rm_manor_topbattle_cutscene_77": "* 果然，\n[wait:5]人类都是不中用的家伙！！！",
+ "world_rm_manor_topbattle_cutscene_77": "[noskip]* 果然，\n[wait:5]人类都是不中用的家伙！！！[wait:50]",
  "world_rm_manor_topbattle_cutscene_78": "* [name:kogasa]，[wait:5]你还好吗？",
  "world_rm_manor_topbattle_cutscene_79": "* 不用担心，[wait:5]我没事。",
  "world_rm_manor_topbattle_cutscene_80": "* 哇，[wait:5]你恢复得真快。\n[wait:10]都有点... [wait:10]吓到我了。",

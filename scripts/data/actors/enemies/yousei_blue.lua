@@ -5,8 +5,8 @@ function actor:init()
 
 	self.name = "Yousei"
 
-	self.width = 35
-	self.height = 32
+	self.width = 23
+	self.height = 22
 
 	self.hitbox = {12, 34, 19, 14}
 
