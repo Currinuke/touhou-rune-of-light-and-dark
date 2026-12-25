@@ -5,41 +5,39 @@ function actor:init()
 
 	self.name = "Rumia"
 
-	self.width = 40
-	self.height = 49
+	self.width = 28
+	self.height = 32
 
-	self.hitbox = {12, 34, 19, 14}
+	self.hitbox = {5, 22, 20, 10}
 
 	self.color = {1, 0, 0}
 
 	self.flip = nil
 
 	self.path = "enemies/rumia"
-	self.default = "idle"
+	self.default = "idlel"
 
 	self.talk_sprites = {}
 
 	self.animations = {
-		["idle"] = {"idle", 1/10, true},
-		["obtain_axe"] = {"obtain_axe", 0, false},
+		["idlel"] = {"idlel", 1/10, true},
+		["idler"] = {"idler", 1/10, true},
+		["getaxe"] = {"getaxe", 0, false},
 
 		["battle/idle"] = {"battle/idle", 1/10, true},
-		["battle/attack"] = {"battle/attack", 1/15, false},
+		["battle/attack"] = {"battle/attack", 1/10, true},
 		["hurt"] = {"battle/hurt", 1/10, false}
 	}
 
 	self.offsets = {
-		["idle"] = {0, 0},
-		["obtain_axe"] = {8, 4},
+		["idlel"] = {0, 0},
+		["idler"] = {0, 0},
+		["getaxe"] = {5, 0},
 		
-		["battle/idle"] = {-4,0},
-		["battle/attack"] = {-25,-3},
-		["hurt"] = {0, 0}
+		["battle/idle"] = {-8,-4},
+		["battle/attack"] = {-18,-9},
+		["hurt"] = {5, 1}
 	}
-end
-
-function actor:onSpriteInit(sprite)
-	sprite:setScale(1,1)
 end
 
 return actor

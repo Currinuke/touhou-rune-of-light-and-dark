@@ -28,4 +28,19 @@ function Rumia:getNextWaves()
 	return waves
 end
 
+--pv用。
+--[[function Rumia:onStateChange(old,new)
+	if old=='INTRO' and new=='ACTIONSELECT' then
+		local rect=Game.battle:addChild(Rectangle(0,0,640,480))
+		rect.layer=BATTLE_LAYERS['top']
+		rect.alpha=0.75
+		Game.battle.timer:tween(1.5,rect,{alpha=0})
+		Game.battle.timer:after(55,function()
+			Game.battle.music:fade(0.2,6)
+			rect:setColor(0,0,0)
+			Game.battle.timer:tween(6,rect,{alpha=1})
+		end)
+	end
+end]]
+
 return Rumia

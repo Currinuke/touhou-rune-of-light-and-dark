@@ -38,7 +38,7 @@ function Basic:onStart()
 		local x,y=self:getAttackers()[1]:getRelativePos(self:getAttackers()[1].width/2,self:getAttackers()[1].height/2)
 		for i=1,3 do
 			local bullet=self:spawnBullet("rumia/wobblebullet",x,y,0,0)
-			bullet.rotation=math.rad(180-24+i*12-3)
+			bullet.rotation=math.rad(180-24+i*12)
 			bullet.physics.match_rotation=true
 			bullet.physics.speed=12
 		end
@@ -51,13 +51,13 @@ function Basic:onStart()
 	end)
 	self.timer:after(5,function()
 		bulletcount=0
+		self:getAttackers()[1]:setAnimation('battle/attack')
 		self.timer:every(0.15,function()
-			self:getAttackers()[1]:setAnimation('battle/attack')
 			local x,y=self:getAttackers()[1]:getRelativePos(self:getAttackers()[1].width/2,self:getAttackers()[1].height/2)
 			bulletcount=bulletcount+1
 			local bullet=self:spawnBullet("rumia/axebullet",x,y,0,0)
-			bullet.physics.speed_x=-13
-			bullet.physics.speed_y=MathUtils.random(1,4)
+			bullet.physics.speed_x=MathUtils.random(-10,-15)
+			bullet.physics.speed_y=MathUtils.random(-2.5,2.5)
 			bullet.physics.gravity=0.25
 			bullet.physics.gravity_direction=math.rad(0)
 			self.timer:every(0.1,function()
