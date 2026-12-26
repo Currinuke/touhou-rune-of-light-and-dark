@@ -92,11 +92,11 @@ function Basic:onStart()--因为播放声音直接写在函数里会导致音量
 end
 
 function Basic:update()
-	super.update(self)
 	self.current_time=self.current_time+DTMULT/30
 	for _,bullet in ipairs(self.bullets) do
 		
 	end
+	super.update(self)
 end
 
 function Basic:createBolt(x,fixedpos)

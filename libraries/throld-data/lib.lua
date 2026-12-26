@@ -1,10 +1,12 @@
 local Lib = {}
 
 function Lib:init()
-	MUSIC_VOLUMES["battle"] = 0.7
+	MUSIC_VOLUMES["battle"] = 1.15
 
 	MUSIC_LOOPINGS = MUSIC_LOOPINGS or {}
-	MUSIC_LOOPINGS["battle"] = {begin = 0.88, loopend = 127.94}
+	-- MUSIC_LOOPINGS["battle"] = {begin = 0.88, loopend = 127.94}
+	-- 2 ~ 290 * (60 / 136), 136 = bpm
+	MUSIC_LOOPINGS["battle"] = {begin = 2 * 60 / 136, loopend = 290 * 60 / 136}
 
 	HookSystem.hook(Music, "update", function(orig, ...)
 		orig(...)

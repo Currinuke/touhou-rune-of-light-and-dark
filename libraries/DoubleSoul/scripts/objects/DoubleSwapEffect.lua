@@ -1,4 +1,4 @@
-local DoubleSwapEffect, super = Class(Sprite)
+local DoubleSwapEffect, super = Class(Sprite, "DoubleSwapEffect")
 
 function DoubleSwapEffect:init(x, y)
 	super.init(self, "effects/doublesoul/heart_dodge_full", x, y)

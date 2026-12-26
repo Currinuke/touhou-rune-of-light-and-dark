@@ -53,7 +53,6 @@ function Basic:onStart()
 end
 
 function Basic:update()
-	super.update(self)
 	self.current_time=self.current_time+DTMULT/30
 	for _,bullet in ipairs(self.bullets) do
 		
@@ -70,6 +69,7 @@ function Basic:update()
 		Assets.playSound('screenshake')
 		Game.battle:shakeCamera()
 	end
+	super.update(self)
 end
 
 return Basic

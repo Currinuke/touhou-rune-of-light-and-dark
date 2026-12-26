@@ -27,7 +27,6 @@ function Basic:onStart()
 end
 
 function Basic:update()
-	super.update(self)
 	self.current_time=self.current_time+DTMULT/30
 	for _,bullet in ipairs(self.bullets) do
 		if bullet.batbullet then
@@ -68,6 +67,7 @@ function Basic:update()
 			end
 		end
 	end
+	super.update(self)
 end
 
 function Basic:createBolt(x,fixedpos)

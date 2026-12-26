@@ -216,7 +216,7 @@
  "item_halfraw_steak_effect": "回复\n70HP",
  "item_halfraw_steak_shopName": "回复70HP",
  "item_halfraw_steak_shopDesc": "[var:typeName]\n[var:shopName]",
- "item_halfraw_steak_description": "女仆长在闲暇时准备的五分熟肉排。\n...上面还有血。",
+ "item_halfraw_steak_description": "女仆长在闲暇时准备的五分熟肉排。\n... 上面还有血。",
  "item_halfraw_steak_kogasaReaction": "是没熟吗？",
  "item_halfraw_steak_seijaReaction": "是肉！",
  "item_halfraw_steak_rinReaction": "... 这是什么肉做的？",

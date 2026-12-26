@@ -5,7 +5,7 @@
 ---@field can_swap          boolean		 *(Used internally)* Whether the soul is currently in a transition
 ---@field timer_swap        number		  *(Used internally)* A timer for the soul swapping
 
-local DoubleSoul, super = Class(Soul)
+local DoubleSoul, super = Class(Soul, "DoubleSoul")
 
 function DoubleSoul:init(x, y, color)
 	super.init(self, x, y, color)

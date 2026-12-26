@@ -77,13 +77,13 @@ function Basic:onStart()
 end
 
 function Basic:update()
-	super.update(self)
 	self.current_time=self.current_time+DTMULT/30
 	for _,bullet in ipairs(self.bullets) do
 		if bullet.x>=0 and bullet.x<=640 and bullet.y>=0 and bullet.y<=480 and not bullet.remove_offscreen then
 			bullet.remove_offscreen=true
 		end
 	end
+	super.update(self)
 end
 
 return Basic

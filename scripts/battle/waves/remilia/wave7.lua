@@ -8,24 +8,23 @@ function Wave7:onStart()
 	self.timer:every(0.15, function()
 		-- 相较于第一回合，子弹生成间隔由0.3s改为0.15s，并会随机在左或右方生成
 		if not self.finished then
-			local bullet
+			local bullet, y = nil, MathUtils.random(Game.battle.arena.bottom, Game.battle.arena.top)
 
 			if MathUtils.random() >= 0.5 then -- 左方子弹
-				bullet = self:spawnBullet("remilia/bat", 640 + 20, MathUtils.random(Game.battle.arena.bottom, Game.battle.arena.top), math.rad(180), 10)
+				bullet = self:spawnBullet("remilia/bat", SCREEN_WIDTH + 20, y, math.rad(180), 10)
 				bullet.fromleft = true
 			else
-				bullet = self:spawnBullet("remilia/bat", -20, MathUtils.random(Game.battle.arena.bottom, Game.battle.arena.top), 0, 10)
+				bullet = self:spawnBullet("remilia/bat", -20, y, 0, 10)
 			end
 
 			bullet.remove_offscreen = false
 		end
 	end)
+
 	self.time = 10
 end
 
 function Wave7:update()
-	super.update(self)
-
 	for _, bullet in ipairs(self.bullets) do
 		if bullet.fromleft then
 			if bullet.x <= 540 then
@@ -38,11 +37,11 @@ function Wave7:update()
 				if bullet.x < Game.battle.arena.left then
 					if not bullet.tweening then
 						bullet.tweening = true
-						self.timer:tween(0.5, bullet, {alpha = 0}, nil, function() bullet:remove() end)
+						bullet:fadeOutAndRemove(0.5)
 					end
 				end
 			else
-				bullet.rotation = bullet.rotation-math.rad(5) * DTMULT
+				bullet.rotation = bullet.rotation - math.rad(5) * DTMULT
 			end
 		else
 			if bullet.x >= 100 then
@@ -55,7 +54,7 @@ function Wave7:update()
 				if bullet.x > Game.battle.arena.right then
 					if not bullet.tweening then
 						bullet.tweening = true
-						self.timer:tween(0.5, bullet, {alpha = 0}, nil, function() bullet:remove() end)
+						bullet:fadeOutAndRemove(0.5)
 					end
 				end
 			else
@@ -63,10 +62,12 @@ function Wave7:update()
 			end
 		end
 	end
+
+	super.update(self)
 end
 
 function Wave7:canEnd()
-	return (Game.battle.wave_timer >= self.time + 2.5)
+	return (#self.bullets <= 0)
 end
 
 return Wave7

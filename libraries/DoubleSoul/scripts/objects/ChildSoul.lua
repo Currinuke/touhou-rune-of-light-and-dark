@@ -1,4 +1,4 @@
-local ChildSoul, super = Class(Soul)
+local ChildSoul, super = Class(Soul, "ChildSoul")
 
 function ChildSoul:init(x, y, color, offset, can_damage, sprite, mask_sprite)
 	super.init(self, x, y, color)

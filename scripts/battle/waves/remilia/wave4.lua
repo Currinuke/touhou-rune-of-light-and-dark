@@ -109,7 +109,6 @@ function Wave4:onStart()
 end
 
 function Wave4:update()
-	super.update(self)
 	self.current_time=self.current_time+DTMULT/30
 	for _,bullet in ipairs(self.bullets) do
 		if not bullet.remove_offscreen then
@@ -149,6 +148,7 @@ function Wave4:update()
 	elseif Game.battle.soul.x>640 then
 		Game.battle.soul.x=640
 	end
+	super.update(self)
 end
 
 return Wave4

@@ -1,4 +1,4 @@
-local DoubleBullet, super = Class(Bullet)
+local DoubleBullet, super = Class(Bullet, "DoubleBullet")
 
 ---@param x   number
 ---@param y   number

@@ -125,7 +125,6 @@ function Basic:onStart()
 end
 
 function Basic:update()
-	super.update(self)
 	self.current_time=self.current_time+DTMULT/30
 	if self.current_time>=0.5 then
 		batfollow[1].y=Game.battle.arena.y-Game.battle.arena.height/2
@@ -134,6 +133,7 @@ function Basic:update()
 	if Game.battle.soul.x<250 then
 		Game.battle.soul.x=250
 	end
+	super.update(self)
 end
 
 function Basic:createBolt(x,fixedpos,offsety)
