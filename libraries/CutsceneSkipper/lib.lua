@@ -9,6 +9,17 @@ function Lib:init()
 		Game.skip_dialogue[id] = skip or true
 		return skipping
 	end
+
+	--[[
+	HookSystem.hook(Text, "textToNodes", function(orig, ...)
+		local nodes, display_text = orig(...)
+
+		if Game.skip_dialogue[Game.world.map.id] then
+			display_text = ""
+		end
+
+		return nodes, display_text
+	end)--]]
 end
 
 return Lib

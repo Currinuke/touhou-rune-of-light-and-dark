@@ -19,14 +19,14 @@ return {
     {
       name = "castle",
       firstgid = 1,
-      filename = "../tilesets/castle.tsx",
-      exportfilename = "../tilesets/castle.lua"
+      filename = "../../tilesets/castle.tsx",
+      exportfilename = "../../tilesets/castle.lua"
     },
     {
       name = "bg_neoruins",
       firstgid = 41,
-      filename = "../tilesets/bg_neoruins.tsx",
-      exportfilename = "../tilesets/bg_neoruins.lua"
+      filename = "../../tilesets/bg_neoruins.tsx",
+      exportfilename = "../../tilesets/bg_neoruins.lua"
     }
   },
   layers = {

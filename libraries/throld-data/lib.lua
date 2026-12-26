@@ -10,7 +10,7 @@ function Lib:init()
 		orig(...)
 
 		for _, handler in ipairs(Music.getAll()) do
-        	if handler.looping then
+			if handler.looping then
 				if MUSIC_LOOPINGS[handler.current] then
 					local loop_table = MUSIC_LOOPINGS[handler.current]
 					local time = handler:tell()
@@ -29,7 +29,7 @@ function Lib:init()
 					end
 				end
 			end
-    	end
+		end
 	end)
 end
 
