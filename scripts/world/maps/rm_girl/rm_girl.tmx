@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="12" tilewidth="40" tileheight="40" infinite="0" nextlayerid="10" nextobjectid="23">
  <editorsettings>
-  <export target="rm_girl.lua" format="lua"/>
+  <export target="data.lua" format="lua"/>
  </editorsettings>
  <properties>
   <property name="music" value="man"/>
   <property name="name" value="???"/>
  </properties>
- <tileset firstgid="1" source="../tilesets/castle.tsx"/>
- <tileset firstgid="41" source="../tilesets/bg_neoruins.tsx"/>
+ <tileset firstgid="1" source="../../tilesets/castle.tsx"/>
+ <tileset firstgid="41" source="../../tilesets/bg_neoruins.tsx"/>
  <layer id="1" name="tiles" width="16" height="12">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,

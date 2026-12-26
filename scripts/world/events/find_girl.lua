@@ -47,13 +47,13 @@ function FindGirl:onEnter(chara)
 				end
 				Game.world.door_delay = self.exit_delay
 				Kristal.Console:push("map: " .. tostring(map))
-				if self.target.map == _map then
+				if self.target.map == _map then--[[
 					local seija = Game.world:removeFollower("seija")
             		if seija then seija:remove() end
             		local rin = Game.world:removeFollower("rin")
             		if rin then rin:remove() end
             		local reisen = Game.world:removeFollower("reisen")
-            		if reisen then reisen:remove() end
+            		if reisen then reisen:remove() end--]]
 				end
 			end
 
