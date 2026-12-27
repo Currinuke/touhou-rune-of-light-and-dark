@@ -310,7 +310,7 @@
  "world_rm_flandre_cutscene_9": "[noskip]* Surrendering before the game even starts deserves a punishment![wait:20]",
  "world_rm_flandre_cutscene_10": "* And as punishment...",
  "world_rm_flandre_cutscene_11": "* I'll just crush that tsukumogami's eyes!",
- "world_rm_flandre_cutscene_tutorial": "[instant](Hold [bind:confirm])",
+ "world_rm_flandre_cutscene_tutorial": "(Hold [bind:confirm])",
  "world_rm_flandre_cutscene_12": "* [name:kogasa], [wait:5]are you okay?!",
  "world_rm_flandre_cutscene_13": "* I-[wait:3][face:bangs/sad]I'm fine,\n[wait:5]it's just...[wait:5]I feel a little strange...",
  "world_rm_flandre_cutscene_14": "* I don't know what exactly you did,\n[wait:5]but since you want to fight...",

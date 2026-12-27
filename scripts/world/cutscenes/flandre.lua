@@ -343,7 +343,7 @@ return {
 			local hinttext = Game.world:addChild(DialogueText("", soulleft.x + 8, 0, nil, nil, {font = "main", font_size = 32}))
 			hinttext:setColor(35/255,35/255,35/255)
 			hinttext:setLayer(WORLD_LAYERS['top'])
-			hinttext:setText("{world_rm_flandre_cutscene_tutorial}")
+			hinttext:setText("[instant]{world_rm_flandre_cutscene_tutorial}")
 
 			if soulleft.y>=450 then
 				hinttext.y=soulleft.y-30

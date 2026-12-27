@@ -1,24 +1,16 @@
-local Basic, super = Class(Wave)
---这个回合写的确实有点乱。对。
-function Basic:onArenaEnter()
+local Wave10, super = Class(Wave)
+-- 这个回合写的确实有点乱。对。
+
+function Wave10:onArenaEnter()
 	self:setArenaSize(SCREEN_WIDTH, SCREEN_HEIGHT)
 	self:setArenaPosition(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 	-- self:setSoulPosition(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 end
 
-function Basic:getAttackers()
+function Wave10:getAttackers()
 	return {Game.battle.enemies[2]}
 end
-local scfontstate={
-	size=64,
-	alpha=0,
-	y=400
-}
-function Basic:draw()
-	love.graphics.setFont(Assets.getFont("main",scfontstate.size))
-	love.graphics.setColor(1,1,1,scfontstate.alpha)
-	love.graphics.printf("「里·四重存在」",630,scfontstate.y,0,'right')
-end
+
 local textpartyhp
 local textsctime
 local kogasahp
@@ -28,7 +20,8 @@ local flansprtable={}
 local bullettable={'heart','diamond','biground'}
 local doubletype={'none','left','right'}
 local sniperwait
-function Basic:onStart()
+
+function Wave10:onStart()
 	self.timer:after(0.5,function()
 		local flanbspr=Game.battle:addChild(Sprite('enemies/flandre_b/battle/idle',100,70))
 		table.insert(flansprtable,flanbspr)
@@ -50,13 +43,24 @@ function Basic:onStart()
 		flanbspr:setOrigin(0,0.5)
 		flanaspr:play(1/5)
 	end)
-	self.timer:after(1,function()
-		self.timer:tween(0.3,scfontstate,{alpha=1})
-		self.timer:tween(0.45,scfontstate,{size=32})
-		self.timer:after(1.1,function()
-			self.timer:tween(1.2,scfontstate,{y=10},'in-out-sine')
+	self.timer:after(1, function()
+		local text = self:spawnObject(Text("{wave_flandre_spellcard_7}", 0, 0, nil, nil, {font = "main", font_size = 32, wrap = false, align = "right"}), 0, SCREEN_HEIGHT - 72)
+		text.draw_every_frame = true
+		text.alpha = 0
+		text.layer = BATTLE_LAYERS["above_arena"]
+		self.timer:tween(0.3, text, {alpha = 1})
+		for _, char in ipairs(text.nodes_to_draw) do
+			local tx = char[2].current_x
+			char[2].current_x = tx * 2 - SCREEN_WIDTH
+			char[2].font_size = 64
+			self.timer:tween(0.45, char[2], {font_size = 32, current_x = tx})
+		end
+		self.timer:after(1.1, function()
+			self.timer:tween(1.2, text, {y = 12}, "in-out-sine", function() text.draw_every_frame = false end)
 		end)
+		self.spelltext = text
 		Assets.playSound('spellcard',0.5)
+
 		local flanscsprtable={}
 		local flanbscspr=Game.battle:addChild(Sprite('enemies/flandre_b/battle/idle_1',480,-250))
 		table.insert(flanscsprtable,flanbscspr)
@@ -118,7 +122,7 @@ function Basic:onStart()
 			self.timer:tween(0.4,textsctime,{scale_x=1,scale_y=1},'out-circ')
 		end)
 
-		self.timer:every(0.01,function()--看了wiki说是频繁调用会卡。试过放在update里会直接显示不出。于是放在这了。
+		self.timer:every(1 / 30,function()--看了wiki说是频繁调用会卡。试过放在update里会直接显示不出。于是放在这了。
 			if textpartyhp then
 				textpartyhp:setText(kogasahp..seijahp..rinhp)
 				textpartyhp.x,textpartyhp.y=Game.battle.soul.x-100,Game.battle.soul.y-25
@@ -130,7 +134,7 @@ function Basic:onStart()
 		self.timer:after(1.5,function()
 			sniperwait=1.8
 			self.timer:script(function(wait)
-				while self.sctime~=0 do
+				while self.sctime>0 do
 					local randomflan=MathUtils.randomInt(1,4)
 					local randombullet=MathUtils.randomInt(1,4)
 					local randomcolor=MathUtils.randomInt(1,4)
@@ -160,7 +164,7 @@ function Basic:onStart()
 				end
 			end)
 			self.timer:every(1.2,function()
-				if self.sctime<=20 then
+				if self.sctime <= 20 and self.sctime <= 0 then
 					Assets.playSound('scbreak',0.3)
 					for _,bullet in ipairs(self.bullets) do
 						bullet:resetPhysics()
@@ -172,7 +176,7 @@ function Basic:onStart()
 				Assets.playSound('dm_tan1',0.15)
 				local randompos=MathUtils.randomInt(1,5)
 				local randomangle=math.rad(MathUtils.random(0,360))
-				for i=1,18 do
+				for i=1,10 do
 					local bullet
 					if randompos==1 then
 						bullet=self:spawnBullet("flandre/wobblebullet",100,70)
@@ -183,7 +187,7 @@ function Basic:onStart()
 					elseif randompos==4 then
 						bullet=self:spawnBullet("flandre/wobblebullet",540,70)
 					end
-					bullet.physics.direction=math.rad(i*20)+randomangle
+					bullet.physics.direction=math.rad(i*36)+randomangle
 					bullet.physics.speed=3
 				end
 			end)
@@ -192,7 +196,7 @@ function Basic:onStart()
 		self.timer:after(10,function()
 			sniperwait=1.5
 			self.timer:every(0.9,function()
-				if self.sctime<=10 then
+				if self.sctime <= 10 and self.sctime <= 0 then
 					Assets.playSound('scbreak',0.3)
 					for _,bullet in ipairs(self.bullets) do
 						bullet:resetPhysics()
@@ -223,7 +227,7 @@ function Basic:onStart()
 		self.timer:after(20,function()
 			sniperwait=1
 			self.timer:every(0.65,function()
-				if self.sctime==0 then
+				if self.sctime <= 0 then
 					Assets.playSound('scbreak',0.3)
 					for _,bullet in ipairs(self.bullets) do
 						bullet:resetPhysics()
@@ -257,8 +261,7 @@ function Basic:onStart()
 	self.current_time=0
 end
 
-function Basic:update()
-	super.update(self)
+function Wave10:update()
 	self.current_time=self.current_time+DTMULT/30
 	if self.sctime then
 		if self.sctime>0 then
@@ -285,13 +288,14 @@ function Basic:update()
 	for _,bullet in ipairs(self.bullets) do
 
 	end
+	super.update(self)
 end
 
-function Basic:onEnd()
+function Wave10:onEnd()
 	textpartyhp:remove()
 	for _,spr in ipairs(flansprtable) do
 		spr:remove()
 	end
 end
 
-return Basic
+return Wave10
