@@ -134,7 +134,7 @@ function Wave10:onStart()
 		self.timer:after(1.5,function()
 			sniperwait=1.8
 			self.timer:script(function(wait)
-				while self.sctime>0 do
+				while self.sctime > 0 do
 					local randomflan=MathUtils.randomInt(1,4)
 					local randombullet=MathUtils.randomInt(1,4)
 					local randomcolor=MathUtils.randomInt(1,4)
@@ -164,7 +164,7 @@ function Wave10:onStart()
 				end
 			end)
 			self.timer:every(1.2,function()
-				if self.sctime <= 20 and self.sctime <= 0 then
+				if self.sctime <= 20 then
 					Assets.playSound('scbreak',0.3)
 					for _,bullet in ipairs(self.bullets) do
 						bullet:resetPhysics()
@@ -176,7 +176,7 @@ function Wave10:onStart()
 				Assets.playSound('dm_tan1',0.15)
 				local randompos=MathUtils.randomInt(1,5)
 				local randomangle=math.rad(MathUtils.random(0,360))
-				for i=1,10 do
+				for i=1, 18 do
 					local bullet
 					if randompos==1 then
 						bullet=self:spawnBullet("flandre/wobblebullet",100,70)
@@ -187,7 +187,7 @@ function Wave10:onStart()
 					elseif randompos==4 then
 						bullet=self:spawnBullet("flandre/wobblebullet",540,70)
 					end
-					bullet.physics.direction=math.rad(i*36)+randomangle
+					bullet.physics.direction=math.rad(i * 20)+randomangle
 					bullet.physics.speed=3
 				end
 			end)
@@ -196,7 +196,7 @@ function Wave10:onStart()
 		self.timer:after(10,function()
 			sniperwait=1.5
 			self.timer:every(0.9,function()
-				if self.sctime <= 10 and self.sctime <= 0 then
+				if self.sctime <= 10 then
 					Assets.playSound('scbreak',0.3)
 					for _,bullet in ipairs(self.bullets) do
 						bullet:resetPhysics()
@@ -234,6 +234,7 @@ function Wave10:onStart()
 						bullet.collidable=false
 						self.timer:tween(0.3,bullet,{alpha=0,scale_x=6,scale_y=6},nil,function()bullet:remove()end)
 					end
+					self.spelltext:fadeOutAndRemove(0.6)
 					return false
 				end
 				Assets.playSound('dm_tan1',0.15)
