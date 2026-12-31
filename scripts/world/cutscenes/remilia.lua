@@ -504,7 +504,7 @@ return {
 				cutscene:setAnimation(remilia,'freezed')
 			end)
 			cutscene:wait(2)
-			Game.world.music:play("none")
+			Game.world.music:play("lancer")
 			cutscene:resetSprite(koakuma)
 			koakuma.x=100
 			koakuma.y=180
@@ -555,16 +555,18 @@ return {
 			cutscene:text("{world_rm_manor_topbattle_cutscene_63}", "bangs/shout", "remilia")
 			cutscene:text("{world_rm_manor_topbattle_cutscene_64}", "bangs/shout", "remilia")
 			Assets.playSound("noise")
+			Game.world.music:pause()
 			rect:setColor(0, 0, 0, 1)
 			cutscene:wait(0.3)
 			local sakuya=Game.world:addChild(Sprite('enemies/sakuya/idle',550,90))
 			sakuya:setScale(2,2)
 			sakuya.layer=0.4
 			Assets.playSound("noise")
+			Game.world.music:resume()
 			rect.alpha=0
 			cutscene:wait(1)
 			cutscene:text("{world_rm_manor_topbattle_cutscene_65}", "bangs/shout", "remilia")
-			
+
 			cutscene:setSpeaker()
 			cutscene:text("{world_rm_manor_topbattle_cutscene_66}")
 			cutscene:text("{world_rm_manor_topbattle_cutscene_67}")
@@ -599,6 +601,7 @@ return {
 				Game.stage.timer:tween(1,remilia,{x=remilia.x-600},'in-sine')
 				Game.stage.timer:after(1,function()
 					Assets.playSound("noise")
+					Game.world.music:play("none")
 					rect.alpha=1
 					Game.stage.timer:after(0.3,function()
 						Assets.playSound("noise")

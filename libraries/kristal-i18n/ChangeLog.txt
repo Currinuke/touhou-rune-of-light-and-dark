@@ -1,0 +1,51 @@
+所有更改：
+
+modules\data.lua
+增加了一行代码，调用storage_nothing键名
+
+modules\text.lua
+- buildItemTextLookup（增加use_name相关代码）
+- localizeStaticTextValue（增加防循环检测并更改其相关调用，包括modules\hooks.lua内的调用）
+- loadLangTable（可加载其他库的语言文件）
+
+modules\assets.lua
+- getLocalizedTexturePaths（支持名称语言层）
+
+modules\lifecycle.lua
+- getItemTextLocalizationKey（后续代码调用）
+- kristalI18n:getItemTextLocalizationKey（读取键名）
+- Assets.getFont（菜单界面用中文字体替代日语字体）
+- DarkEquipMenu:drawStats（CJK适配）
+- DarkEquipMenu:drawEquipped（CJK适配）
+- Game:setLanguage（调试界面更新）
+
+scripts\hooks\Optional\Data\Item.lua
+- loc（后续代码调用）
+- locChapter（按章节调用键名）
+- Item:getName（相应改进）
+- Item:getDescription（同上）
+- Item:getBattleDescription（同上）
+- Item:getCheck（同上）
+- Item:getShopDescription（同上）
+- Item:getBattleText（同上）
+
+scripts\hooks\Optional\Data\Spell.lua
+- loc（后续代码调用）
+- locChapter（按章节调用键名）
+- Spell:getName（相应改进）
+- Spell:getCastName（同上）
+- Spell:getDescription（同上）
+- Spell:getBattleDescription（同上）
+- Spell:getCastMessage（同上）
+
+scripts\hooks\Optional\Data\DarkConfigMenu.lua
+几乎无有效变化
+
+lang\en.json
+将键名pocket_sotrage改为pocket_storage（拼写更正）
+添加键名storage_nothing（添加新键名）
+
+lang\zh_hans.json
+将键名pocket_sotrage改为pocket_storage（拼写更正）
+添加键名storage_nothing（添加新键名）
+添加并更新一大堆键名（不列举了）

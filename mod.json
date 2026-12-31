@@ -3,7 +3,7 @@
 	"name": "Touhou: Rune of Light and Dark",
 	"subtitle": "TH: RoLD - Chapter 1",
 
-	"version": "v0.4.1",
+	"version": "v0.5.0",
 	"engineVer": "v0.10.0",
 
 	"chapter": 1,
@@ -43,10 +43,10 @@
 			"enemyBarPercentages": true,
 			"checkActDescription": true,
 			"soulInvBetweenWaves": false,
-		    "darkCurrency": "Yen",
-	        "darkCurrencyShort": "¥",
-	        "lightCurrency": "Yen",
-	        "lightCurrencyShort": "¥"
+			"darkCurrency": "Yen",
+			"darkCurrencyShort": "¥",
+			"lightCurrency": "Yen",
+			"lightCurrencyShort": "Y"
 		},
 		"kristalI18n": {
 			"defaultLanguage": "auto",

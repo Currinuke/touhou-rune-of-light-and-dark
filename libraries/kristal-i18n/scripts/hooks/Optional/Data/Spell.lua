@@ -7,14 +7,14 @@ local function loc(key, fallback, var)
     return fallback
 end
 
--- Resolve a chapter-scoped localization ID. Spell text that differs
+-- Resolve a chapter-scoped localization ID. Spell descriptions that differ
 -- per chapter (e.g. the ACT spell) use the per-chapter key; the engine
--- defines those for chapters 1-5 and reuses the chapter 5 text for anything
+-- defines those for chapters 1-4 and reuses the chapter 4 text for anything
 -- above, so the chapter is clamped to mirror that `else` branch. Spells
 -- without chapter-scoped text fall back to the plain key.
 local function locChapter(key, fallback)
     local chapter = tonumber(Game.chapter) or 1
-    chapter = math.max(1, math.min(5, chapter))
+    chapter = math.max(1, math.min(4, chapter))
     local chapter_key = key .. "_chapter_" .. tostring(chapter)
     if Game.hasStr and Game:hasStr(chapter_key) then
         return Game:loc(chapter_key)

@@ -16,9 +16,9 @@ local textsctime
 local kogasahp
 local seijahp
 local rinhp
-local flansprtable={}
-local bullettable={'heart','diamond','biground'}
-local doubletype={'none','left','right'}
+local flansprtable = {}
+local bullettable = {"heart", "diamond", "biground"}
+local doubletype = {"none", "left", "right"}
 local sniperwait
 
 function Wave10:onStart()
@@ -44,22 +44,27 @@ function Wave10:onStart()
 		flanaspr:play(1/5)
 	end)
 	self.timer:after(1, function()
-		local text = self:spawnObject(Text("{wave_flandre_spellcard_7}", 0, 0, nil, nil, {font = "main", font_size = 32, wrap = false, align = "right"}), 0, SCREEN_HEIGHT - 72)
+		local target_size = 32
+		local size_mul = 2
+		local text = self:spawnObject(Text("{wave_flandre_spellcard_7}", 0, 0, nil, nil, {font = "main_mono", font_size = target_size, wrap = false, align = "right"}), 0, SCREEN_HEIGHT - target_size * size_mul)
 		text.draw_every_frame = true
 		text.alpha = 0
 		text.layer = BATTLE_LAYERS["above_arena"]
 		self.timer:tween(0.3, text, {alpha = 1})
+
 		for _, char in ipairs(text.nodes_to_draw) do
 			local tx = char[2].current_x
-			char[2].current_x = tx * 2 - SCREEN_WIDTH
-			char[2].font_size = 64
-			self.timer:tween(0.45, char[2], {font_size = 32, current_x = tx})
+			char[2].current_x = (tx - SCREEN_WIDTH) * size_mul + SCREEN_WIDTH
+			char[2].font_size = target_size * size_mul
+			self.timer:tween(0.45, char[2], {font_size = target_size, current_x = tx})
 		end
+
 		self.timer:after(1.1, function()
-			self.timer:tween(1.2, text, {y = 12}, "in-out-sine", function() text.draw_every_frame = false end)
+			self.timer:tween(1.2, text, {y = 0}, "out-expo", function() text.draw_every_frame = false end)
 		end)
+
 		self.spelltext = text
-		Assets.playSound('spellcard',0.5)
+		Assets.playSound('spellcard', 0.5)
 
 		local flanscsprtable={}
 		local flanbscspr=Game.battle:addChild(Sprite('enemies/flandre_b/battle/idle_1',480,-250))

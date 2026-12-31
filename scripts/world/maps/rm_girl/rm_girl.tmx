@@ -26,9 +26,9 @@
 </data>
  </layer>
  <objectgroup color="#0000ff" id="2" name="collision">
-  <object id="1" x="640" y="0" width="40" height="400"/>
-  <object id="2" x="-40" y="0" width="40" height="400"/>
-  <object id="3" x="0" y="-40" width="640" height="40"/>
+  <object id="1" x="600" y="40" width="40" height="360"/>
+  <object id="2" x="0" y="40" width="40" height="360"/>
+  <object id="3" x="0" y="0" width="640" height="40"/>
   <object id="4" x="0" y="400" width="240" height="40"/>
   <object id="5" x="400" y="400" width="240" height="40"/>
   <object id="6" x="240" y="400" width="40" height="80"/>

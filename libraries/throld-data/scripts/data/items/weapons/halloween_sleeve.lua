@@ -32,7 +32,7 @@ function item:init()
     }
 
     self.reactions = {
-        kogasa = "",
+        kogasa = "我是南瓜王！",
         seija = "Too small. Kris-size.",
         rin = "Umm, I might hurt myself...",
         rensei = "That\'s, um, nostalgic."
@@ -40,7 +40,7 @@ function item:init()
 end
 
 function item:convertToLightEquip(chara)
-    return "light/halloween_pencil"
+    return "light/halloween_sleeve"
 end
 
 return item

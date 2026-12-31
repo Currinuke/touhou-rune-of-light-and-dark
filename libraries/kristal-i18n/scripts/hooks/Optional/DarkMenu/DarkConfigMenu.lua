@@ -1,4 +1,16 @@
 local DarkConfigMenu, super = HookSystem.hookScript(DarkConfigMenu)
+local cjk = _G.kristalI18nCjklocal
+
+CONFIG_OPTION_IDS = {
+    ["Master Volume"] = "master_volume_config",
+    ["Controls"] = "controls_config",
+    ["Simplify VFX"] = "simp_vfx_config",
+    ["Fullscreen"] = "fullscreen_config",
+    ["Auto-Run"] = "auto_run_config",
+    ["Border"] = "border_config",
+    ["Return to Title"] = "back_title_config",
+    ["Back"] = "back_config",
+}
 
 local function formatLocalizedInput(text, mode)
     if mode == "upper" then
@@ -26,6 +38,33 @@ local function localizeAlias(alias)
     end
 end
 
+local function refreshLabels(self)
+    if not self.config_text then
+        return
+    end
+
+    -- Config labels are Text objects, so the CJK spacing is baked in at
+    -- setText time; use half the regular spacing like the other dark menus.
+    local saved = cjk.settings.cjkFixedTextSpacing
+    cjk.settings.cjkFixedTextSpacing = cjk.settings.cjkTitleTextSpacing
+    local ok, result = xpcall(function()
+        self.config_text:setText(Game:loc("config"))
+        for _, option in ipairs(self.options or {}) do
+            local id = option.i18n_text_id or CONFIG_OPTION_IDS[option.name]
+            if id then
+                option.i18n_text_id = id
+                option.name = Game:loc(id)
+                option.text:setText(option.name)
+            end
+        end
+    end, debug.traceback)
+    cjk.settings.cjkFixedTextSpacing = saved
+    if not ok then
+        error(result)
+    end
+    self.i18n_menu_language = Game:getLanguage()
+end
+
 local function playMenuSound(self, sound)
     local instance = self and self[sound]
     if instance then
@@ -41,14 +80,12 @@ local function getLanguageMenuSelection(self)
     return self.language_selected
 end
 
-local function changeLanguage(direction)
-    local old_selected = Game.langSelected
-    Game.langSelected = Game.langSelected + direction
-
-    local languages = Game.langAvailable or {"en"}
-    Game.langSelected = MathUtils.clamp(Game.langSelected, 1, #languages)
-    if old_selected ~= Game.langSelected then
-        Game:setLanguage(languages[Game.langSelected])
+local function changeLanguage(self, direction)
+    local languages = Game:getLanguages()
+    local current = Game.langSelected or 1
+    local selected = MathUtils.clamp(current + direction, 1, #languages)
+    if selected ~= current and Game:setLanguage(languages[selected]) then
+        refreshLabels(self)
         return true
     end
     return false
@@ -56,10 +93,12 @@ end
 
 local function changeNameLanguage(direction)
     local languages = Game:getNameLanguages()
-    local old_language = Game:getNameLanguage()
-    Game.langNameLanguageSelected = MathUtils.clamp((Game.langNameLanguageSelected or 1) + direction, 1, #languages)
-    Game:setNameLanguage(languages[Game.langNameLanguageSelected])
-    return old_language ~= Game:getNameLanguage()
+    local current = Game.langNameLanguageSelected or 1
+    local selected = MathUtils.clamp(current + direction, 1, #languages)
+    if selected ~= current then
+        return Game:setNameLanguage(languages[selected])
+    end
+    return false
 end
 
 function DarkConfigMenu:update()
@@ -181,14 +220,14 @@ function DarkConfigMenu:update()
         local changed = false
         if Input.pressed("left") then
             if self.language_selected == 1 then
-                changed = changeLanguage(-1)
+                changed = changeLanguage(self, -1)
             elseif self.language_selected == 2 then
                 changed = changeNameLanguage(-1)
             end
         end
         if Input.pressed("right") then
             if self.language_selected == 1 then
-                changed = changeLanguage(1)
+                changed = changeLanguage(self, 1)
             elseif self.language_selected == 2 then
                 changed = changeNameLanguage(1)
             end

@@ -138,7 +138,7 @@ function character:init()
 
     -- Default light world equipment item IDs (saves current equipment)
     if Game.chapter <= 2 then
-        self.lw_weapon_default = "light/pencil"
+        self.lw_weapon_default = "light/old_sleeve"
     elseif Game.chapter == 3 then
         self.lw_weapon_default = "light/mech_pencil"
     elseif Game.chapter == 4 then

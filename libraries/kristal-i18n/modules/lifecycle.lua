@@ -222,6 +222,8 @@ return function(ctx)
         ensureLanguageGlobals()
         Game:loadLang(Game.lang)
 
+        Game.hasXtraConfig = (Utils.getAnyCase(Mod.libs, "xtractrl") and true) or false
+
         migrateSaveFileRoomNames()
 
         HookSystem.hook(Assets, "getFont", function(orig, path, size)
@@ -537,6 +539,7 @@ return function(ctx)
                 end
                 return result
             end)
+
 
             -- The stat labels (Attack/Defense/Magic) and the power stats below
             -- them use half the regular CJK spacing, matching the title.

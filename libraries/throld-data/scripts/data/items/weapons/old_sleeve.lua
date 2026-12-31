@@ -31,7 +31,7 @@ function item:init()
 end
 
 function item:convertToLightEquip(chara)
-    return "light/pencil"
+    return "light/old_sleeve"
 end
 
 return item
