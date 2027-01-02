@@ -9,38 +9,45 @@ function Rumia:init()
 end
 
 function Rumia:onActionsEnd()
-	if self.rumia.health <= self.rumia.max_health / 5 then
+	if self.rumia.health <= self.rumia.max_health * 0.2 then
 		Game.battle:startCutscene("rumia", "heal", self, self.rumia)
-		-- Game.battle:setState("DEFENDINGEND", "WAVEENDED")
 		return true
 	end
 end
 
 function Rumia:getNextWaves()
-	local waves = super.getNextWaves(self)
-
 	if Game.battle.turn_count == 1 then
-		waves[1] = "rumia/wave1"
+		return {"rumia/wave1"}
 	elseif Game.battle.turn_count == 2 then
-		waves[1] = "rumia/wave2"
+		return {"rumia/wave2"}
 	end
-	
-	return waves
+	return super.getNextWaves(self)
 end
 
---pv用。
---[[function Rumia:onStateChange(old,new)
-	if old=='INTRO' and new=='ACTIONSELECT' then
-		local rect=Game.battle:addChild(Rectangle(0,0,640,480))
-		rect.layer=BATTLE_LAYERS['top']
-		rect.alpha=0.75
-		Game.battle.timer:tween(1.5,rect,{alpha=0})
-		Game.battle.timer:after(55,function()
-			Game.battle.music:fade(0.2,6)
-			rect:setColor(0,0,0)
-			Game.battle.timer:tween(6,rect,{alpha=1})
-		end)
+function Rumia:onDialogueEnd()
+	if self.rumia.wave_override == "empty_wave" then
+		self.rumia.wave_override = nil
+		Game.battle:setState("ACTIONSELECT")
+	else
+		super.onDialogueEnd(self)
 	end
-end]]
+end
+
+function Rumia:onStateChange(old, new, reason)
+	if old == "INTRO" and new == "ACTIONSELECT" then
+		--pv用。
+		--[[
+		local rect = Game.battle:addChild(Rectangle(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT))
+		rect.layer = BATTLE_LAYERS['top']
+		rect.alpha = 0.75
+		Game.battle.timer:tween(1.5, rect, {alpha = 0})
+		Game.battle.timer:after(55, function()
+			Game.battle.music:fade(0.2, 6)
+			rect:setColor(0 ,0, 0)
+			Game.battle.timer:tween(6, rect, {alpha = 1})
+		end)
+		--]]
+	end
+end
 
 return Rumia

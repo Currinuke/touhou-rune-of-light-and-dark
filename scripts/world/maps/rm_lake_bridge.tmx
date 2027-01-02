@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="26" height="15" tilewidth="40" tileheight="40" infinite="0" nextlayerid="16" nextobjectid="34">
+<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="26" height="15" tilewidth="40" tileheight="40" infinite="0" nextlayerid="17" nextobjectid="36">
  <editorsettings>
   <export target="rm_lake_bridge.lua" format="lua"/>
  </editorsettings>
@@ -86,13 +86,14 @@
    <properties>
     <property name="actor" value="koakuma"/>
     <property name="once" type="bool" value="true"/>
+    <property name="turn" type="bool" value="true"/>
    </properties>
   </object>
   <object id="21" name="npc" x="840" y="160" width="40" height="40">
    <properties>
     <property name="actor" value="bridge_chest"/>
     <property name="solid" type="bool" value="true"/>
-    <property name="text" value="{world_rm_lake_bridge_chest_1}"/>
+    <property name="text" value="{world_rm_lake_bridge_chest}"/>
    </properties>
   </object>
   <object id="23" name="transition" x="1040" y="120" width="40" height="240">
@@ -110,8 +111,13 @@
   <object id="30" name="npc" x="920" y="200" width="40" height="40">
    <properties>
     <property name="actor" value="rumia"/>
-    <property name="encounter" value="rumia"/>
+    <property name="animation" value="walk/left"/>
     <property name="once" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="35" name="quicksave" x="440" y="200" width="240" height="80">
+   <properties>
+    <property name="marker" value="spawn"/>
    </properties>
   </object>
  </objectgroup>
@@ -148,4 +154,16 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
+ <objectgroup color="#ffc800" id="16" name="controllers">
+  <object id="34" name="toggle" x="40" y="40">
+   <properties>
+    <property name="flag" value="encounter#rumia:done"/>
+    <property name="inverted" type="bool" value="true"/>
+    <property name="target1" type="object" value="30"/>
+    <property name="target2" type="object" value="35"/>
+    <property name="value" type="bool" value="false"/>
+   </properties>
+   <point/>
+  </object>
+ </objectgroup>
 </map>

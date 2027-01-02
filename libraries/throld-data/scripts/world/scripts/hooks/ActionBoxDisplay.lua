@@ -54,15 +54,13 @@ function ActionBoxDisplay:draw()
 		local string_width = self.font:getWidth(tostring(self.actbox.battler.chara:getStat("health")))
 		Draw.setColor(color)
 		love.graphics.print(self.actbox.battler.chara:getStat("health"), 205 - string_width, 9 - self.actbox.data_offset)
-
-		super.super.draw(self)
 	else
 		-- 由于没有重写注释，以下注释都可能是错的
 		-- 包括 212 * 44
 		-- 212 * 44
 		-- love.graphics.line(1  , 2, 1,   36)
 		-- love.graphics.line(212, 2, 212, 36)
-		
+
 		local bar_x = 212
 		local bar_y = 44
 
@@ -87,8 +85,8 @@ function ActionBoxDisplay:draw()
 		love.graphics.rectangle("fill", 2, Game:getConfig("oldUIPositions") and 3 or 2, 209, Game:getConfig("oldUIPositions") and 34 or 35)
 
 		Draw.setColor(PALETTE["action_health_bg"])
-	
-		-- love.graphics.rectangle("fill", 128, 22 - self.actbox.data_offset, 76, 9) 
+
+		-- love.graphics.rectangle("fill", 128, 22 - self.actbox.data_offset, 76, 9)
 		-- 212*36 212 = 128 + 8 + 76 36 = 9 + 5 + 22
 		love.graphics.rectangle("fill", 8, 10 - self.actbox.data_offset, 76, 9)
 
@@ -96,7 +94,7 @@ function ActionBoxDisplay:draw()
 
 		if health > 0 then
 			Draw.setColor(self.actbox.battler.chara:getColor())
-			
+
 			-- love.graphics.rectangle("fill", 128, 22 - self.actbox.data_offset, math.ceil(health), 9)
 			-- 同上，但是正邪的血量从左向右扣，所以要额外“反转”
 			-- 8 + 76 - math.ceil(health) -> x
@@ -135,9 +133,9 @@ function ActionBoxDisplay:draw()
 		Draw.setColor(color)
 		--love.graphics.print(self.actbox.battler.chara:getStat("health"), 205 - string_width, 9 - self.actbox.data_offset)
 		love.graphics.print(self.actbox.battler.chara:getStat("health"), 81 - string_width, 22 - self.actbox.data_offset)
-
-		super.super.draw(self)
 	end
+
+	super.super.draw(self)
 end
 
 return ActionBoxDisplay

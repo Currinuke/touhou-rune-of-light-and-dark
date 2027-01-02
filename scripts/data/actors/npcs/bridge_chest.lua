@@ -10,7 +10,7 @@ function actor:init()
     self.hitbox = {2, 12, 16, 16}
 
     self.path = "npcs/bridge_chest"
-    self.default = "closed"
+    self.default = "empty"
 
     self.offsets = {
         ["closed"] = {0, 10},

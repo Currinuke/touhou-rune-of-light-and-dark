@@ -15,7 +15,7 @@ function actor:init()
     self.flip = nil
 
     self.path = "enemies/koakuma"
-    self.default = "idle/right"
+    self.default = "walk/right"
 
     self.voice = "koakuma"
     self.portrait_path = "face/koakuma"
@@ -24,8 +24,8 @@ function actor:init()
     self.talk_sprites = {}
 
     self.animations = {
-        ["idle/right"] = {"idle/right", 1/10, true},
-        ["idle/left"] = {"idle/left", 1/10, true},
+        ["walk/right"] = {"walk/right", 1/10, true},
+        ["walk/left"] = {"walk/left", 1/10, true},
 
         ["poke"] = {"poke", 1/5, true},
         ["scared"] = {"scared", 1/10, false, next = "tremble"},
@@ -33,8 +33,8 @@ function actor:init()
     }
 
     self.offsets = {
-        ["idle/right"] = {0, 0},
-        ["idle/left"] = {0, 0},
+        ["walk/right"] = {0, 0},
+        ["walk/left"] = {0, 0},
         
         ["poke"] = {0, -1},
         ["scared"] = {-14, 0},

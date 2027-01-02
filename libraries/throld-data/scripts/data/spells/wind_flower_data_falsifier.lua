@@ -15,7 +15,7 @@ function spell:init()
 end
 
 -- 官方版本（不可选择目标）
-local function originalCast(user, target)
+local function vanillaCast(user, target)
 	local magic = user.chara:getStat("magic")
 	local heal = {}
 	local percentage = 1
@@ -57,7 +57,7 @@ local function originalCast(user, target)
 end
 
 -- 非官方版本（全体回复）
-local function unofficialCast(user, target)
+local function moddedCast(user, target)
 	local heal = user.chara:getStat("magic") * 5
 	local play_sound = false
 
@@ -78,12 +78,12 @@ local function unofficialCast(user, target)
 end
 
 function spell:onCast(user, target)
-	local type = Kristal.getLibConfig("throld-data", "dataFalsifierType") or "original"
+	local type = Kristal.getLibConfig("throld-data", "dataFalsifierType") or "vanilla"
 
-	if type == "unofficial" then
-		unofficialCast(user, target)
+	if type == "modded" then
+		moddedCast(user, target)
 	else
-		originalCast(user, target)
+		vanillaCast(user, target)
 	end
 end
 

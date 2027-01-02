@@ -58,6 +58,9 @@
 			},
 			"cjkDialogueYOffset": 0,
 			"cjkTypewriterSpeedMultiplier": 0.7
+		},
+		"throld-data": {
+			"dataFalsifierType": "vanilla"
 		}
 	},
 

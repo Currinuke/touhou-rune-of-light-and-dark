@@ -22,15 +22,12 @@ function Rumia:init()
 		"rumia/wave2"
 	}
 
-	self.dialogue_offset = {45, 35}
-
+	self.dialogue_offset = {5, 10}
 	-- self.exit_on_defeat = false
-	self.tired_percentage = -math.huge
-	self.low_health_percentage = 0
 
 	self:registerAct(self.act_scare_ya, Game:loc("act_rumia_scare_ya_description"), nil, 32)
 	self:registerAct(self.act_strong_wind, Game:loc("act_rumia_strong_wind_description"), {"rin"}, 50)
-	self:registerAct(self.act_seijas_idea, Game:loc("act_rumia_seijas_idea_description"), {"seija", "rin"}, 102)
+	self:registerAct(self.act_seijas_idea, Game:loc("act_rumia_seijas_idea_description"), {"seija", "rin"})
 end
 
 function Rumia:applyLocalization(update_acts)
@@ -45,14 +42,13 @@ function Rumia:applyLocalization(update_acts)
 	}
 
 	self.check = {
-		Game:loc("enemy_rumia_check_1_1"),
+		Game:loc("enemy_rumia_check_1_1", {attack = self.attack}),
 		Game:loc("enemy_rumia_check_1_2")
 	}
 
 	self.text = {
 		Game:loc("enemy_rumia_turn_1"),
-		Game:loc("enemy_rumia_turn_2", {mercy = self:getMercyDisplay()}),
-		Game:loc("enemy_rumia_turn_3"),
+		Game:loc("enemy_rumia_turn_2")
 	}
 
 	self.act_check = Game:loc("act_check")
@@ -79,21 +75,51 @@ function Rumia:applyLocalization(update_acts)
 	end
 end
 
+function Rumia:getTarget()
+	if self.wave_override == "empty_wave" then
+		return nil
+	end
+	return super.getTarget(self)
+end
+
+function Rumia:getNextWaves()
+	if self.wave_override == "empty_wave" then
+		return {}
+	end
+	return super.getNextWaves(self)
+end
+
+function EnemyBattler:selectWave()
+	local waves = self:getNextWaves()
+	if waves and #waves > 0 then
+		local wave = TableUtils.pick(waves)
+		if wave == "empty_wave" then
+			wave = nil
+		end
+		self.selected_wave = wave
+		return wave
+	end
+end
+
 function Rumia:onAct(battler, name)
 	if name == self.act_check then
 		if self.checked then
-			self.check = Game:loc("enemy_rumia_check_2")
+			self.check = Game:loc("enemy_rumia_check_2", {attack = self.attack})
 		else
+			self.check[1] = Game:loc("enemy_rumia_check_1_1", {attack = self.attack})
 			self.checked = true
 		end
 		return super.onAct(self, battler, "Check")
 	elseif name == self.act_scare_ya then
 		self:addMercy(40)
+		battler:setAnimation("battle/intro")
+		Assets.playSound("tensionhorn")
 		return Game:loc("act_rumia_scare_ya_text")
 	elseif name == self.act_strong_wind then
 		Game.battle:startActCutscene("rumia", "act_wind")
 		return
-	elseif name == self.act_seijas_idea then -- cheater's choice
+	elseif name == self.act_seijas_idea then
+		Game.battle:startActCutscene("rumia", "act_seijas_idea")
 		return error("Yeah i just wanna crash the battle :)")
 	end
 
@@ -101,15 +127,28 @@ function Rumia:onAct(battler, name)
 end
 
 function Rumia:onTurnEnd()
-	self.text[2] = Game:loc("enemy_rumia_turn_2", {mercy = self:getMercyDisplay()})
+	self.last_attackers = {}
+
+	if self.mercy > 0 then
+		self.text[2] = Game:loc("enemy_rumia_turn_2_mercy", {mercy = self:getMercyDisplay()})
+	end
+end
+
+function Rumia:onHurt(damage, battler)
+	self:toggleOverlay(true)
+	if not self:getActiveSprite():setAnimation("hurt") then
+		self:toggleOverlay(false)
+	end
+	self:getActiveSprite():shake(9, 0, 0.5, 2 / 30)
+
+	self.last_attackers = self.last_attackers or {}
+	if battler.chara.id ~= "seija" then
+		table.insert(self.last_attackers, battler)
+	end
 end
 
 function Rumia:onDefeat(damage, battler)
-	if self.exit_on_defeat then
-		-- self:onDefeatRun(damage, battler)
-	elseif self.sprite then
-		-- self.sprite:setAnimation("defeat")
-	end
+	-- 防止敌人逃跑
 end
 
 return Rumia

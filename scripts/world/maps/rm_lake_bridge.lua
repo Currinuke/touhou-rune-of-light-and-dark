@@ -9,8 +9,8 @@ return {
   height = 15,
   tilewidth = 40,
   tileheight = 40,
-  nextlayerid = 16,
-  nextobjectid = 34,
+  nextlayerid = 17,
+  nextobjectid = 36,
   properties = {
     ["music"] = "none",
     ["name"] = "Misty Lake - Bridge"
@@ -301,7 +301,8 @@ return {
           visible = true,
           properties = {
             ["actor"] = "koakuma",
-            ["once"] = true
+            ["once"] = true,
+            ["turn"] = true
           }
         },
         {
@@ -319,7 +320,7 @@ return {
           properties = {
             ["actor"] = "bridge_chest",
             ["solid"] = true,
-            ["text"] = "{world_rm_lake_bridge_chest_1}"
+            ["text"] = "{world_rm_lake_bridge_chest}"
           }
         },
         {
@@ -370,8 +371,24 @@ return {
           visible = true,
           properties = {
             ["actor"] = "rumia",
-            ["encounter"] = "rumia",
+            ["animation"] = "walk/left",
             ["once"] = true
+          }
+        },
+        {
+          id = 35,
+          name = "quicksave",
+          type = "",
+          shape = "rectangle",
+          x = 440,
+          y = 200,
+          width = 240,
+          height = 80,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["marker"] = "spawn"
           }
         }
       }
@@ -481,6 +498,42 @@ return {
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      }
+    },
+    {
+      type = "objectgroup",
+      draworder = "topdown",
+      id = 16,
+      name = "controllers",
+      class = "",
+      visible = true,
+      opacity = 1,
+      offsetx = 0,
+      offsety = 0,
+      parallaxx = 1,
+      parallaxy = 1,
+      properties = {},
+      objects = {
+        {
+          id = 34,
+          name = "toggle",
+          type = "",
+          shape = "point",
+          x = 40,
+          y = 40,
+          width = 0,
+          height = 0,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {
+            ["flag"] = "encounter#rumia:done",
+            ["inverted"] = true,
+            ["target1"] = { id = 30 },
+            ["target2"] = { id = 35 },
+            ["value"] = false
+          }
+        }
       }
     }
   }

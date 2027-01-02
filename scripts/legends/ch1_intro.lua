@@ -16,8 +16,8 @@ return function(cutscene)
 			end)
 			cutscene:text("{legend_ch1_intro_1}", "far_left")
 		elseif i <= 4 then
-			cutscene:text("{legend_ch1_intro_" .. i .. "left}", "far_left")
-			cutscene:text("{legend_ch1_intro_" .. i .. "right}", "far_right")
+			cutscene:text("{legend_ch1_intro_" .. i .. "_left}", "far_left")
+			cutscene:text("{legend_ch1_intro_" .. i .. "_right}", "far_right")
 		elseif i <= 8 then
 			if i == 6 then
 				local slide = cutscene:slide("legends/intro2_1")
@@ -61,14 +61,14 @@ return function(cutscene)
 			cutscene:text("{legend_ch1_intro_" .. i .. "}", "middle_bottom")
 		elseif i == 16 then
 			cutscene:slide("legends/intro5_1"):setScale(2)
-			cutscene:text("{legend_ch1_intro_16left}", "text_human")
+			cutscene:text("{legend_ch1_intro_16_left}", "text_human")
 			cutscene:musicWait((total_wait + 4) * 60 / 110)
 			cutscene:slide("legends/intro5_2"):setScale(2)
-			cutscene:text("{legend_ch1_intro_16middle}", "text_monster")
+			cutscene:text("{legend_ch1_intro_16_middle}", "text_monster")
 			cutscene:musicWait((total_wait + 8) * 60 / 110)
 			cutscene:slide("legends/intro5_3"):setScale(2)
 			Game.world.timer:after(6 * 60 / 110, function() cutscene:removeSlides() end)
-			cutscene:text("{legend_ch1_intro_16right}", "text_prince")
+			cutscene:text("{legend_ch1_intro_16_right}", "text_prince")
 		elseif i <= 20 then
 			if i == 17 then
 				cutscene:slide("legends/intro6"):setScale(2)
@@ -96,7 +96,6 @@ return function(cutscene)
 			cutscene:text("{legend_ch1_intro_" .. i .. "}", "far_left")
 		end
 		total_wait = total_wait + (waits[i] or 0)
-		Kristal.Console:push("wait(" .. tostring(i) .. "): " .. tostring(waits[i]) .. " - total: " .. tostring(total_wait))
 		cutscene:musicWait(total_wait * 60 / 110)
 		cutscene:removeText()
 	end

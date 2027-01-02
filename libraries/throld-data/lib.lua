@@ -6,7 +6,7 @@ function Lib:init()
 	MUSIC_LOOPINGS = MUSIC_LOOPINGS or {}
 	-- MUSIC_LOOPINGS["battle"] = {begin = 0.88, loopend = 127.94}
 	-- 2 ~ 290 * (60 / 136), 136 = bpm
-	MUSIC_LOOPINGS["battle"] = {begin = 2 * 60 / 136, loopend = 290 * 60 / 136}
+	MUSIC_LOOPINGS["battle"] = {begin = (2 * 60) / 136}
 
 	HookSystem.hook(Music, "update", function(orig, ...)
 		orig(...)
@@ -23,11 +23,8 @@ function Lib:init()
 						handler:seek(loop_table.begin)
 					end
 
-					if loop_table.loopend and time >= loop_table.loopend then
+					if loop_table.final and time > loop_table.final then
 						handler:seek(loop_table.begin)
-						if handler.looping_callback then
-							handler:looping_callback(handler)
-						end
 					end
 				end
 			end

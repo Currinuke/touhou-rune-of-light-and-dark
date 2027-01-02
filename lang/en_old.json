@@ -2,6 +2,7 @@
  "map_rm_lake_bridge_name": "Misty Lake - Bridge",
  "map_rm_manor_basement_name": "Scarlet Manor - Basement",
  "map_rm_manor_topbattle_name": "Scarlet Manor - The Top",
+ "map_rm_girl_name": "???",
 
  "encounter_rumia_start": "* The night youkai axe-identally strikes over.",
  "enemy_rumia_dialogue": "Is that so?\n[wait:5]Is that so?",
@@ -10,7 +11,7 @@
  "enemy_rumia_check_2": "AT 9 DF 2\n[wait:10](Come to think of it, even if the axe were removed,\nshe wouldn't exactly be harmless, would she?)",
  "enemy_rumia_turn_1": "* [name:rumia] cannot suppress her desire\nto swing the axe.",
  "enemy_rumia_turn_2": "* [name:rumia] cannot suppress her desire\nto swing the axe.",
- "enemy_rumia_turn_3": "* [name:rumia] cannot suppress her desire\nto swing the axe.",
+ "enemy_rumia_turn_2_mercy": "* [name:rumia] cannot suppress her desire\nto swing the axe.",
  "act_rumia_scare_ya": "Scare-ya",
  "act_rumia_scare_ya_description": "Tire a\nenemy",
  "act_rumia_strong_wind": "Strong Wind",
@@ -181,7 +182,7 @@
  "world_rm_lake_bridge_cutscene_64": "* I'm afraid she might...",
  "world_rm_lake_bridge_cutscene_65": "* Anyway, [wait:5]let's just be good to her, [wait:5]okay, Kogasa?",
  "world_rm_lake_bridge_cutscene_66": "* I'm sure Seija will be back very soon.",
- "world_rm_lake_bridge_chest_1": "* An empty chest.",
+ "world_rm_lake_bridge_chest": "* An empty chest.",
 
  "world_rm_girl_tree_check_1": "* It's an apple tree.",
  "world_rm_girl_tree_check_2": "* However, [wait:5]there isn't any apple on the tree.",

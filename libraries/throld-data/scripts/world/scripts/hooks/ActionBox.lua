@@ -39,7 +39,7 @@ function ActionBox:init(x, y, index, battler)
 
 		-- self.head_sprite = Sprite(battler.chara:getHeadIcons().."/"..battler:getHeadIcon(), 13 + self.head_offset_x, 11 + self.head_offset_y)
 		-- 34*25
-		-- 
+
 		-- 212 = 13 + 165 + 34
 		-- 36 = 11 + 0 + 25
 		self.head_sprite = Sprite(battler.chara:getHeadIcons().."/"..battler:getHeadIcon(), 165 + self.head_offset_x, 8 + self.head_offset_y)
@@ -51,7 +51,7 @@ function ActionBox:init(x, y, index, battler)
 		if battler.chara:getNameSprite() then
 			-- self.name_sprite = Sprite(battler.chara:getNameSprite(), 51, 14)
 			-- 48*15
-			-- 212 = 51 + 48 + 113 
+			-- 212 = 51 + 48 + 113
 			-- 44 = 14 + 15 + 15
 			self.name_sprite = Sprite(battler.chara:getNameSprite(), 113, 14)
 			self.box:addChild(self.name_sprite)
@@ -112,7 +112,7 @@ function ActionBox:createButtons()
 			-- 可能这行代码没用，但是我懒得测试了
 			self.selected_button = self.selected_button + 1
 		end
-	
+
 		self.selected_button = MathUtils.clamp(self.selected_button, 1, #self:getSelectableButtons())
 	end
 end
@@ -121,7 +121,7 @@ function ActionBox:update()
 	if self.battler.chara.id ~= "seija" then
 		super.update(self) -- 不是正邪就应用原函数
 	else
-		
+
 		self.selection_siner = self.selection_siner + 2 * DTMULT
 
 		self:animateBox()
@@ -131,7 +131,8 @@ function ActionBox:update()
 		if self.name_sprite then
 			self.name_sprite.y = 14 - self.data_offset
 		end
-		self.hp_sprite.y = 22 - self.data_offset]]
+		self.hp_sprite.y = 22 - self.data_offset
+		--]]
 
 		self.head_sprite.y = 9 - self.data_offset + self.head_offset_y
 		if self.name_sprite then

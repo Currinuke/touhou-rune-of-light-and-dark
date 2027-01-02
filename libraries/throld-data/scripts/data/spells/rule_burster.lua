@@ -27,10 +27,12 @@ end
 function spell:onCast(user, target)
 	local burster_finished = false
 	local anim_finished = false
+	local finish_action = false
 	local function finishAnim()
 		anim_finished = true
 		if burster_finished then
-			Game.battle:finishAction()
+			finish_action = true
+			-- Game.battle:finishAction()
 		end
 	end
 	if not user:setAnimation("battle/rule_burster", finishAnim) then
@@ -50,12 +52,16 @@ function spell:onCast(user, target)
 			target:hurt(damage, user)
 			burster_finished = true
 			if anim_finished then
+				finish_action = true
 				Game.battle:finishAction()
 			end
 		end)
 		blast.layer = BATTLE_LAYERS["above_ui"]
 		Game.battle:addChild(blast)
 	end)
+	if finish_action or burster_finished or anim_finished then
+		Game.battle:finishAction()
+	end
 	return false
 end
 

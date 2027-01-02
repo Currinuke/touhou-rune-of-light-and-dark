@@ -7,18 +7,33 @@ return {
 		local rin = cutscene:getCharacter("rin")
 
 		if kogasa and seija and koakuma and rumia and rin then
+			local triggered = Game.world.map:getFlag("bridge_cutscene")
+			local noskip = false
+
+			if triggered then
+				cutscene.text = HookSystem.override(cutscene.text, function(orig, ...)
+					if not noskip then
+						return true
+					end
+					orig(...)
+				end)
+			else
+				Game.world.map:setFlag("bridge_cutscene", true)
+			end
+
 			cutscene:setSpeaker(koakuma)
 			cutscene:text("{world_rm_lake_bridge_cutscene_1}", "smile_left")
-		
+
 			local x = event.x + event.width / 2 + 10
 			local y = event.y + event.height * 0.75
-			local cx, cy, data = cutscene:getMarker("camera")
 
 			cutscene:detachFollowers()
 			cutscene:detachCamera()
 			cutscene:walkTo(kogasa, x + 80, y + 12, 1, "up")
 			cutscene:walkTo(rin, x + 20, y + 12, 1, "up")
 			cutscene:walkTo(seija, x - 40, y + 12, 1, "up")
+			local chest = cutscene:getCharacter("bridge_chest")
+			cutscene:setSprite(chest, "closed")
 			cutscene:wait(1.2)
 
 			cutscene:text("{world_rm_lake_bridge_cutscene_2}", "smile_right")
@@ -32,7 +47,7 @@ return {
 			cutscene:walkTo(kogasa, x + 280, y - 20, 2, "right")
 			cutscene:walkTo(rin, x + 220, y - 20, 2, "right")
 			cutscene:walkTo(seija, x + 160, y - 20, 2, "right")
-			cutscene:panToSpeed(cx, cy)
+			cutscene:panToSpeed("camera")
 			cutscene:wait(4)
 
 			cutscene:text("{world_rm_lake_bridge_cutscene_9}", "smile", "rin")
@@ -45,32 +60,35 @@ return {
 			local rx = rumia.x
 			cutscene:walkTo(rumia, rx - 82, rumia.y, 1)
 			cutscene:wait(1.5)
-			Assets.playSound('boarditemget',0.8)
-			cutscene:setAnimation(rumia, "getaxe")
-			local rumiaaxe=Game.world:addChild(Sprite('enemies/rumia/axe',rumia.x,rumia.y-65))
-			rumiaaxe:setLayer(0.5)
-			rumiaaxe:setScale(2,2)
-			rumiaaxe:setOrigin(0.5,0.5)
-			Game.stage.timer:tween(0.2,rumiaaxe,{y=rumiaaxe.y-20},nil,function()
-				rumiaaxe.layer=0.6
-				Game.stage.timer:tween(0.2,rumiaaxe,{y=rumiaaxe.y+20})
+			Assets.playSound("boarditemget", 0.8)
+			cutscene:setAnimation(rumia, "get_axe")
+			cutscene:setSprite(chest, "empty")
+			local axe = Game.world:addChild(Sprite("enemies/rumia/axe", rumia.x, rumia.y - 65))
+			axe:setLayer(0.5)
+			axe:setOrigin(0.5, 0.5)
+			axe:setScale(2, 2)
+			Game.world.timer:tween(0.2, axe, {y = axe.y - 20}, nil, function()
+				axe.layer = 0.6
+				Game.world.timer:tween(0.2, axe, {y = axe.y + 20})
 			end)
 			cutscene:wait(1)
-			Game.stage.timer:after(0.2,function()rumiaaxe:remove()cutscene:setAnimation(rumia,"battle/attack")end)
-			local slashsound=Game.stage.timer:every(0.2,function()
-				Assets.playSound('laz_c',0.3)
+			Game.world.timer:after(0.2, function()
+				axe:remove()
+				cutscene:setAnimation(rumia, "battle/attack")
+			end)
+			local slashsound = Game.world.timer:every(0.2, function()
+				Assets.playSound('laz_c', 0.3)
 			end)
 			cutscene:wait(0.5)
 			cutscene:text("{world_rm_lake_bridge_cutscene_15}", "explain")
-			Game.stage.timer:cancel(slashsound)
-			cutscene:startEncounter("rumia", true, rumia, {on_start = function()
-				rumia:setFlag("dont_load", true)
-				rumia:remove()
-			end})
+			Game.world.timer:cancel(slashsound)
+			rumia.alpha = 0
+			cutscene:startEncounter("rumia", true, rumia)
 
+			noskip = true
 			cutscene:text("{world_rm_lake_bridge_cutscene_16}", "bangs/surprise_b", "seija")
-
 			cutscene:wait(cutscene:walkTo(koakuma, rx - 120, koakuma.y, 1))
+			cutscene:setAnimation(koakuma, "left")
 			cutscene:text("{world_rm_lake_bridge_cutscene_17}", "smile_left")
 			cutscene:text("{world_rm_lake_bridge_cutscene_18}", "smile_right")
 			cutscene:text("{world_rm_lake_bridge_cutscene_19}", "smile_right")
@@ -98,7 +116,7 @@ return {
 			cutscene:text("{world_rm_lake_bridge_cutscene_30}", "suspicious")
 			cutscene:text("{world_rm_lake_bridge_cutscene_31}", "bangs/neutral_narrow", "seija")
 			cutscene:text("{world_rm_lake_bridge_cutscene_32}", "smile_left", "koakuma")
-			
+
 			cutscene:look(rin, "down")
 			cutscene:wait(1)
 			cutscene:look(rin, "left")
@@ -127,20 +145,19 @@ return {
 			Game.world.timer:after(0.2, function()
 				cutscene:look(rin, "down")
 			end)
+
 			local seija_y = seija.y + 20
-			cutscene:walkTo(seija, seija.x, seija.y + 20, 1, "up", true)
+			cutscene:walkTo(seija, seija.x, seija_y, 1, "up", true)
 			cutscene:text("{world_rm_lake_bridge_cutscene_43}", "bangs/smile")
 			cutscene:wait(function() return seija_y == seija.y end)
 			Game.world.timer:after(0.2, function()
 				cutscene:look(rin, "right")
-					cutscene:look(kogasa, "down")
+				cutscene:look(kogasa, "down")
 				Game.world.timer:after(0.2, function()
 					cutscene:look(kogasa, "right")
 				end)
 			end)
-			cutscene:wait(cutscene:walkTo(seija, seija.x + 460, seija.y, 1.8, "left"))
-			--cutscene:look(kogasa, "right")
-			--cutscene:look(rin, "right")
+			cutscene:wait(cutscene:walkTo(seija, seija.x + 460, seija.y, 1.3, "left"))
 
 			cutscene:text("{world_rm_lake_bridge_cutscene_44}", "bangs/smile_mad")
 			cutscene:text("{world_rm_lake_bridge_cutscene_45}", "bangs/smile_mad")
@@ -159,8 +176,9 @@ return {
 			cutscene:text("{world_rm_lake_bridge_cutscene_58}", "bangs/smile_mad")
 			cutscene:text("{world_rm_lake_bridge_cutscene_59}", "excited_right", "koakuma")
 
-			cutscene:walkTo(koakuma, koakuma.x + 300, koakuma.y, 1)
-			cutscene:walkTo(seija, seija.x + 300, seija.y, 1)
+			cutscene:setAnimation(koakuma, "right")
+			cutscene:walkTo(koakuma, koakuma.x + 460, koakuma.y, 1.3)
+			cutscene:walkTo(seija, seija.x + 460, seija.y, 1.3)
 			Assets.playSound("board_mantle_laugh_mid")
 			cutscene:wait(2)
 			koakuma:setFlag("dont_load", true)
